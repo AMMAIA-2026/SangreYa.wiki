@@ -1,5 +1,5 @@
-# 02/09/2026 - Sprint 0 - Equipo completo.
-# Reunión de presentación.
+## 02/09/2026 - Sprint 0 - Equipo completo.
+## Reunión de presentación.
 ## Temas tratados: 
 **Presentación de integrantes, puesta a punto sobre problemática y producto.**
 - Dada la reagrupación institucional, se incorporaron al equipo dos nuevos miembros y los 6 vigentes se presentaron.
