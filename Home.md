@@ -15,3 +15,8 @@ Este es el [modelo relacional](https://drive.google.com/file/d/1hVsYWQLiu816i-rK
 
 CIBERSEGURIDAD:
 Los aspectos a considerar en este área se encuentran en el siguiente [documento](https://docs.google.com/document/d/1DOudGQ9sYOEkfbP26PhJ34oJs4rLzlL1/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true).
+
+***
+
+TESTING:
+Link a la planilla de Test Cases [aquí](https://docs.google.com/spreadsheets/d/1If1C-w9rYqVhN3Flv_mYiHqNhupkBMgO/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true).
