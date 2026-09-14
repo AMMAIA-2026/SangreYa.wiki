@@ -34,6 +34,6 @@ Los aspectos a considerar en este área se encuentran en el siguiente [documento
 
 TESTING:
 
-El principal documento de testeo de SangreYa Mobile es el [Plan de Pruebas de la app](https://docs.google.com/document/d/1CQPnPBrwBtIWCU1Xs2Wu5J_mA7g_vLAO/edit).
+El principal documento de testeo de SangreYa Mobile es el [Plan de Pruebas de la app](https://docs.google.com/document/d/11G3rR3bJo2CzLapTkNVFQGysXiouNECMsqujiZgNo34/edit?pli=1&tab=t.0).
 
 Además, se trabajó con la siguiente [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1If1C-w9rYqVhN3Flv_mYiHqNhupkBMgO/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true).
