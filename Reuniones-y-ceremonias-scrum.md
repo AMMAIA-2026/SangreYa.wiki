@@ -2,21 +2,21 @@ A continuación se detallan todas las reuniones y ceremonias scrum llevadas a ca
 ## Sprint 0:
 [02-09-26. Presentación del equipo.](https://github.com/AMMAIA-2026/SangreYa/wiki/02%E2%80%9009%E2%80%902026)
 
-[03-09-26. Daily 1](https://github.com/AMMAIA-2026/SangreYa/wiki/03%E2%80%9009%E2%80%902026) 
+[03-09-26. Daily 1.](https://github.com/AMMAIA-2026/SangreYa/wiki/03%E2%80%9009%E2%80%902026) 
 
-[04-09-26. Daily 2](https://github.com/AMMAIA-2026/SangreYa/wiki/04%E2%80%9009%E2%80%902026)
+[04-09-26. Daily 2.](https://github.com/AMMAIA-2026/SangreYa/wiki/04%E2%80%9009%E2%80%902026)
 
-[05-09-26. Daily 3](https://github.com/AMMAIA-2026/SangreYa/wiki/05%E2%80%9009%E2%80%902026)
+[05-09-26. Daily 3.](https://github.com/AMMAIA-2026/SangreYa/wiki/05%E2%80%9009%E2%80%902026)
 
-[06-09-26. Daily 4](https://github.com/AMMAIA-2026/SangreYa/wiki/06%E2%80%9009%E2%80%902026)
+[06-09-26. Daily 4.](https://github.com/AMMAIA-2026/SangreYa/wiki/06%E2%80%9009%E2%80%902026)
 
 ## Sprint 1:
 [07-09-26. Planning](https://github.com/AMMAIA-2026/SangreYa/wiki/07%E2%80%9009%E2%80%902026)
 
-[09-09-26. Daily 1]()
+[09-09-26. Daily 1.](https://github.com/AMMAIA-2026/SangreYa/wiki/09%E2%80%9009%E2%80%9026)
 
-[11-09-26. Daily 2]()
+[11-09-26. Daily 2.](https://github.com/AMMAIA-2026/SangreYa/wiki/11%E2%80%9009%E2%80%902026)
 
-[14-09-26. Review]()
+[14-09-26. Review.]()
 
-[15-09-26. Retrospective]()
+[15-09-26. Retrospective.]()
