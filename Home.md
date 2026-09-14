@@ -7,6 +7,13 @@ Documentación: [IEEE-830  del proyecto](https://docs.google.com/document/d/17GD
 ***
 
 
+MOBILE:
+
+El video correspondiente a la review del sprint 1 se encuentra disponible aquí(Link al video!).
+
+***
+
+
 BACKEND:
 
 Este es el [modelo relacional](https://drive.google.com/file/d/1hVsYWQLiu816i-rKjw-8plO38vYXvXMo/view?usp=sharing) actualizado al 15-09-2026.
