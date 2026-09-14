@@ -11,7 +11,7 @@ BACKEND:
 
 Este es el [modelo relacional](https://drive.google.com/file/d/1hVsYWQLiu816i-rKjw-8plO38vYXvXMo/view?usp=sharing) actualizado al 15-09-2026.
 
-Se presenta script de creación y población de la base de datos (Link al Script!).
+Se presenta el [script de creación y población de la base de datos](https://drive.google.com/file/d/1umWz2HH-WFymDnDgccb-q0msTGD72aN5/view?usp=sharing).
 
 Además, se puede revisar el detalle de los endpoints de backend SangreYa [aquí.](https://drive.google.com/file/d/1rkUuccIhs1VAAaIj93Z1HZ_Dy-T36z7C/view?usp=sharing)
  
