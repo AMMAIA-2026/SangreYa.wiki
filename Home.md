@@ -2,7 +2,7 @@ GESTIÓN DEL PROYECTO:
 
 Para detalle de los registros de las ceremonias scrum y demás reuniones, revisar [el apartado correspondiente](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum).
 
-Documentación: [IEEE-830  del proyecto](https://docs.google.com/document/d/17GDZtD1AhvdwksJffq-Q_G9Wtvm5zMUh/edit) y Readme(link al readme!)
+Documentación: [IEEE-830  del proyecto](https://docs.google.com/document/d/17GDZtD1AhvdwksJffq-Q_G9Wtvm5zMUh/edit) y [README](https://github.com/AMMAIA-2026/SangreYa#sangreya-android)
 
 ***
 
