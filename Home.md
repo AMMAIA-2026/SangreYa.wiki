@@ -9,7 +9,7 @@ Documentación: [IEEE-830  del proyecto](https://docs.google.com/document/d/17GD
 
 MOBILE:
 
-El video correspondiente a la review del sprint 1 se encuentra disponible aquí(https://drive.google.com/file/d/1c3HokjB2sjgMhZpe_izRJyHWojE5q-rJ/view?usp=sharing).
+El video correspondiente a la review del sprint 1 se encuentra disponible aquí [VIDEO PRESENTACIÓN](https://drive.google.com/file/d/1c3HokjB2sjgMhZpe_izRJyHWojE5q-rJ/view?usp=sharing).
 
 ***
 
