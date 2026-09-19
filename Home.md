@@ -6,6 +6,8 @@ Documentación: [IEEE-830  del proyecto](https://docs.google.com/document/d/17GD
 
 Anexo a la [issue](https://github.com/orgs/AMMAIA-2026/projects/3/views/1?pane=issue&itemId=250535909&issue=AMMAIA-2026%7CSangreYa%7C59) donde figuran puntajes planning 1 y la [planilla que lo sintetiza](LINK).
 
+La Messy documentation correspondiente fue aportada en modo privado al docente.
+
 ***
 
 
