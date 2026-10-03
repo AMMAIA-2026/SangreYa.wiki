@@ -27,14 +27,6 @@ Se presenta el [script de creación y población de la base de datos](https://dr
 Además, se puede revisar el detalle de los endpoints de backend SangreYa [aquí.](https://drive.google.com/file/d/1rkUuccIhs1VAAaIj93Z1HZ_Dy-T36z7C/view?usp=sharing)
  
 
+- [Sección Ciberseguridad](https://github.com/AMMAIA-2026/SangreYa/wiki/Cibersecuridad)
 
-***
-
-CIBERSEGURIDAD:
-
-Los aspectos a considerar en este área se encuentran en el siguiente [documento](https://docs.google.com/document/d/1DOudGQ9sYOEkfbP26PhJ34oJs4rLzlL1/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true).
-
-
-****
-
-- [Sección  Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing)
+- [Sección Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing)
