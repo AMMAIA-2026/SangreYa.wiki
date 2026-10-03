@@ -34,10 +34,7 @@ CIBERSEGURIDAD:
 
 Los aspectos a considerar en este área se encuentran en el siguiente [documento](https://docs.google.com/document/d/1DOudGQ9sYOEkfbP26PhJ34oJs4rLzlL1/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true).
 
-***
 
-TESTING:
+****
 
-El principal documento de testeo de SangreYa Mobile es el [Plan de Pruebas de la app](https://docs.google.com/document/d/1SqHZRMvFp_QdhtwCAcLgEbuwzHjJbNr_K6naIi4p_ME/edit?tab=t.0).
-
-Además, se trabajó con la siguiente [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1If1C-w9rYqVhN3Flv_mYiHqNhupkBMgO/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true).
+- [Sección  Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing)
