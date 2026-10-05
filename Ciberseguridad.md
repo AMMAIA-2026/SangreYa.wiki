@@ -9,14 +9,14 @@
 https://drive.google.com/file/d/1zx9hvinKLH8TCoRQ9kQYxE7MVTAb-sf5/view?usp=drive_link]
 
 ### urls.py (ruta recuperar-password/)
-[captura antes]
-[captura después]
+[captura antes de la modificación: https://drive.google.com/file/d/1WrgM9CZq8U4bm514uHDgB3JVRUYDfKFG/view?usp=drive_link]
+[captura después de la modificación: https://drive.google.com/file/d/11DJt6KMxPkCz3AiSDOy4kUGDNY0PwLhT/view?usp=drive_link]
 
 ### Qué se hizo
 - El endpoint público permitía cambiar la contraseña de cualquier usuario solo con su email.
 - Quedó momentáneamente deshabilitado: es una prueba piloto.
-- En views.py se cambió AllowAny por IsAdminUser.
-- En urls.py se comentó la ruta recuperar-password/.
+- En views.py: se importó IsAdminUser, se cambió AllowAny por IsAdminUser en RecuperarPasswordView y se agregó un comentario aclaratorio.
+- En urls.py: se comentó la ruta recuperar-password/ y se agregó un comentario aclaratorio.
 - A futuro se usará un token temporal enviado al correo.
 
 ### Pull Request
