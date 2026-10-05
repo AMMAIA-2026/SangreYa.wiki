@@ -30,6 +30,6 @@ Además, se puede revisar el detalle de los endpoints de backend SangreYa [aquí
 ***
 
 
-- [Sección Ciberseguridad](https://github.com/AMMAIA-2026/SangreYa/wiki/Cibersecuridad)
+- [Sección Ciberseguridad](https://github.com/AMMAIA-2026/SangreYa/wiki/Ciberseguridad)
 
 - [Sección Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing)
