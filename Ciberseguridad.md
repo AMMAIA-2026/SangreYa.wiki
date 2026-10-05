@@ -4,8 +4,9 @@
 **Responsable:** Astrid Luppi
 
 ### views.py (clase RecuperarPasswordView)
-[captura antes]
-[captura después]
+[Captura antes de la modificación: https://drive.google.com/file/d/1Mpr57_EAZu-Py61jsrh-ON8Yq1MQOLs4/view?usp=drive_link ]
+[captura después de la modificación: https://drive.google.com/file/d/1Y760O1Cfb5cMjC3hbdJtsCVM4ykuaVAq/view?usp=drive_link
+https://drive.google.com/file/d/1zx9hvinKLH8TCoRQ9kQYxE7MVTAb-sf5/view?usp=drive_link]
 
 ### urls.py (ruta recuperar-password/)
 [captura antes]
