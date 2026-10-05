@@ -1,27 +1,4 @@
 
-# Recuperación de contraseña deshabilitada (prueba piloto)
-
-**Responsable:** Astrid Luppi
-
-### views.py (clase RecuperarPasswordView)
-[Captura antes de la modificación: https://drive.google.com/file/d/1Mpr57_EAZu-Py61jsrh-ON8Yq1MQOLs4/view?usp=drive_link ]
-[captura después de la modificación: https://drive.google.com/file/d/1Y760O1Cfb5cMjC3hbdJtsCVM4ykuaVAq/view?usp=drive_link
-https://drive.google.com/file/d/1zx9hvinKLH8TCoRQ9kQYxE7MVTAb-sf5/view?usp=drive_link]
-
-### urls.py (ruta recuperar-password/)
-[captura antes de la modificación: https://drive.google.com/file/d/1WrgM9CZq8U4bm514uHDgB3JVRUYDfKFG/view?usp=drive_link]
-[captura después de la modificación: https://drive.google.com/file/d/11DJt6KMxPkCz3AiSDOy4kUGDNY0PwLhT/view?usp=drive_link]
-
-### Qué se hizo
-- El endpoint público permitía cambiar la contraseña de cualquier usuario solo con su email.
-- Quedó momentáneamente deshabilitado: es una prueba piloto.
-- En views.py: se importó IsAdminUser, se cambió AllowAny por IsAdminUser en RecuperarPasswordView y se agregó un comentario aclaratorio.
-- En urls.py: se comentó la ruta recuperar-password/ y se agregó un comentario aclaratorio.
-- A futuro se usará un token temporal enviado al correo.
-
-### Pull Request
-[https://github.com/AMMAIA-2026/Proyecto2026/pull/150]
-
 
 
 ----
