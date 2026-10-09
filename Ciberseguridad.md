@@ -2,7 +2,7 @@
 
 ## 1. Alcance y documento principal
 
-Esta página resume las políticas, implementaciones y pruebas de seguridad de SangreYa para el Sprint 2. La fundamentación, las capturas de código y las evidencias detalladas se encuentran en el [Documento de Ciberseguridad](https://docs.google.com/document/d/1DOudGQ9sYOEkfbP26PhJ34oJs4rLzlL1/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true), que es la referencia de esta publicación.
+Esta página resume las políticas, implementaciones y pruebas de seguridad de SangreYa para el Sprint 2. La fundamentación, las capturas de código y las evidencias detalladas se encuentran en el [Documento de Ciberseguridad](https://docs.google.com/document/d/11C92b9rvypv5KWIrl0TpGI4R-PRufRwW/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true), que es la referencia de esta publicación.
 
 Se recuperan las políticas del Sprint 1 y se documentan los controles del backend y su integración con la aplicación móvil en el contexto académico del proyecto.
 
