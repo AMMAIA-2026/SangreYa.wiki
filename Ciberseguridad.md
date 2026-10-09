@@ -106,3 +106,5 @@ Se recuperan implementaciones del backend y cambios de seguridad que sustentan e
 ## 8. Video explicativo
 
 Presentación de la elección, fundamentación y desarrollo de la autenticación y autorización, y de su utilización desde la aplicación móvil.
+
+[Link al video explicativo](https://drive.google.com/file/d/1vTYDOogKuKMu6-whr_sas_hBbZr8Y1b_/view?usp=drive_link)
