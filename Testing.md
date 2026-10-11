@@ -176,7 +176,6 @@ Conteo según la planilla de casos de prueba al 11/10/2026. Las pruebas de API s
 
 ## 4. Accesibilidad
 
-- Informe completo: [Accesibilidad](Accesibilidad)
 - Issues: [issues con la etiqueta `accesibilidad`](https://github.com/AMMAIA-2026/AplicacionMovil/issues?q=label%3Aaccesibilidad)
 
 Se registraron 17 bugs de accesibilidad (BUG-011 a BUG-027). Los principales problemas son áreas táctiles menores a 48 dp, contraste insuficiente, campos y filtros que TalkBack no anuncia correctamente y textos que no crecen con la fuente del sistema. 16 están en QA y 1 en Backlog (BUG-021).
