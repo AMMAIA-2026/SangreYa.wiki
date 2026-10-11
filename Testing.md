@@ -12,7 +12,7 @@ Esta página reúne la estrategia, la ejecución y los resultados de las pruebas
 |---|---|
 | Plan de Pruebas | [Plan de Pruebas de la app](https://docs.google.com/document/d/1SqHZRMvFp_QdhtwCAcLgEbuwzHjJbNr_K6naIi4p_ME/edit?tab=t.0) |
 | Planilla de Test Cases | [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit?gid=1419516657#gid=1419516657) |
-| Matriz de Trazabilidad | [Matriz de Trazabilidad](COMPLETAR) |
+| Matriz de Trazabilidad | [Matriz de Trazabilidad](https://docs.google.com/document/d/1sjQ0EV8onIhpjfB1RTTe-kn7KUVZ31neXfdN1ESxLvY/edit?usp=sharing) |
 | Evidencias manuales (capturas y videos) | [Drive – Evidencias](COMPLETAR) |
 | Evidencias automatizadas | [Carpeta `tests/` del repositorio](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests) |
 | Informe de Accesibilidad | [Accesibilidad](Accesibilidad) |
