@@ -164,13 +164,7 @@ Conteo según la planilla de casos de prueba al 11/10/2026. Las pruebas de API s
 - **Sin ejecutar:** TC-UI-01, 02 y 03, TC-CAMP-48 y 60, TC-PERF-20 y 21, TC-ACC-01, 05, 06 y 07.
 - **Bloqueados:** TC-HEALTH-05 (falta dato de prueba) y TC-DASH-05 (requiere base vacía).
 
-### Cumplimiento del plan de pruebas
 
-| Criterio | Estado |
-|---|---|
-| Al menos 90 % de casos ejecutados | ✅ Se cumple (94 %) |
-| 100 % de casos críticos ejecutados | ❌ Todavía no: quedan casos de prioridad alta sin ejecutar |
-| Sin defectos altos sin resolver | ❌ Todavía no: BUG-034 sin resolver y BUG-030 en QA, pendiente de validación |
 
 ---
 
