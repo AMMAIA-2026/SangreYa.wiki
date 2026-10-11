@@ -147,8 +147,8 @@ Conteo según la planilla de casos de prueba al 11/10/2026. Las pruebas de API s
 | TC-AUTH-44 | Después de cambiar la contraseña, el refresh token anterior sigue siendo válido | BUG-034 |
 | TC-PERF-12 | Mismo problema al cambiar la contraseña desde el perfil | BUG-034 |
 | TC-AUTH-45 | La recuperación de contraseña funciona solo con el email (riesgo académico aceptado por el equipo) | BUG-035 |
-| TC-CAMP-68 | Al quitar el centro de salud se mantiene su dirección | [BUG-029](https://github.com/AMMAIA-2026/AplicacionMovil/issues/66) |
-| TC-HEALTH-04 | Al cambiar de centro de salud se mantiene la dirección del anterior | [BUG-030](https://github.com/AMMAIA-2026/AplicacionMovil/issues/67) |
+| TC-CAMP-68 | Al quitar el centro de salud se mantiene su dirección | BUG-029|
+| TC-HEALTH-04 | Al cambiar de centro de salud se mantiene la dirección del anterior |BUG-030|
 | TC-ACC-02, 03 y 04 | Problemas de accesibilidad en Perfil, Campañas y Dashboard | BUG-014 a BUG-021 |
 
 ### Análisis
