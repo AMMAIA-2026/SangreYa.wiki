@@ -224,5 +224,5 @@ Columnas del tablero: Backlog, Blocked, To Do, In progress, QA, Failed QA, Done.
 | BUG-031 | Falta botón «volver» entre inscriptos y detalle de campaña | TC-CAMP-63 | [#68](https://github.com/AMMAIA-2026/AplicacionMovil/issues/68) | QA |
 | BUG-032 | Botones de cancelar ambiguos en el modal de cancelación | TC-CAMP-58 | [#69](https://github.com/AMMAIA-2026/AplicacionMovil/issues/69) | QA |
 | BUG-033 | Falta mensaje «No se hallaron coincidencias» en filtro de campañas | TC-CAMP-62 | [#70](https://github.com/AMMAIA-2026/AplicacionMovil/issues/70) | To Do |
-| BUG-034 | Refresh token anterior sigue válido tras cambiar la contraseña | TC-AUTH-44, TC-PERF-12 | #COMPLETAR | COMPLETAR |
-| BUG-035 | Recuperación de contraseña solo con el email | TC-AUTH-45 | #COMPLETAR | COMPLETAR |
+| BUG-034 | Refresh token anterior sigue válido tras cambiar la contraseña | TC-AUTH-44, TC-PERF-12 |  |  |
+| BUG-035 | Recuperación de contraseña solo con el email | TC-AUTH-45 ||  |
