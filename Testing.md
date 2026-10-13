@@ -19,7 +19,7 @@ Esta página reúne la estrategia, la ejecución y los resultados de las pruebas
 
 La planilla es la referencia del número y estado de los casos. La trazabilidad utiliza los identificadores del IEEE830: columna **R** (RF/HU/CA/RNF), **A** (caso), **X** (test automatizado), **H y N** (estado y última ejecución/revisión) y **AA** (bug/Issue). Cuando no existe un criterio específico, se conserva **Sin trazabilidad explícita** junto con el vínculo funcional o no funcional disponible. **RNF-03** identifica protección de contraseñas; **RNF-04**, autenticación y expiración JWT; **RNF-10**, accesibilidad.
 
-Los casos de seguridad integrados en esta planilla se referencian desde la sección de Ciberseguridad. La [matriz de políticas y controles](https://docs.google.com/document/d/1sjQ0EV8onIhpjfB1RTTe-kn7KUVZ31neXfdN1ESxLvY/edit?usp=sharing) es documentación complementaria de esa materia.
+Los casos de seguridad integrados en esta planilla se referencian desde la sección de Ciberseguridad. La matriz de políticas y controles está integrada en el [Documento de Ciberseguridad, apartado 2](https://docs.google.com/document/d/11C92b9rvypv5KWIrl0TpGI4R-PRufRwW/edit). La matriz de trazabilidad de Testing se consulta en la planilla y reúne las columnas del requisito al caso, automatización, última ejecución y bug; el ABP no exige que sea un archivo independiente.
 
 Las [políticas, responsables y frecuencias](https://github.com/AMMAIA-2026/SangreYa/wiki/Ciberseguridad#2-políticas-responsables-y-frecuencias) y el [documento de Ciberseguridad](https://docs.google.com/document/d/11C92b9rvypv5KWIrl0TpGI4R-PRufRwW/edit) se relacionan con los casos mediante la columna **AC**. La persona responsable de la prueba periódica puede diferir del ejecutor de la última corrida (columna M); las auditorías de seguridad y accesibilidad se informan como actividades diferentes.
 
@@ -124,16 +124,16 @@ python tests/Sanitize-Evidence.py --check
 | Resumen de la corrida JUnit | [`resumen.md`](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/jvm/reportes/resumen.md) |
 | Reporte Newman (HTML y JUnit XML) | [`tests/api/Newman/reportes/`](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/api/Newman/reportes) |
 | Resultado Espresso | [`tests/ui/espresso/junit.xml`](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/junit.xml) |
-| HTML nativo de flujos críticos Espresso | Generado a partir del XML del 12/10/2026; archivo del paquete de evidencia UI: `tests/ui/espresso/html/index.html`. Su publicación en el repositorio acompaña la actualización final de esos archivos. |
+| HTML nativo de flujos críticos Espresso | [Reporte HTML de Gradle](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/html/index.html) · [Detalle de los tres métodos](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/html/com.ammaia_ispc.sangreyamobile.tests.CriticalFlowsTest.html) |
 | Informe de Accesibilidad | [Informe de Accesibilidad — Sprint 2](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/Informe%20de%20Accesibilidad%20-%20SangreYa%20Android%20(Sprint%202).pdf) |
 | Evidencia manual por caso | [Carpeta de evidencias](https://drive.google.com/drive/folders/17ZOg737M0Kjz431dxfRPFz92cK1aUGRw) |
 | Evidencia de accesibilidad | [Carpeta de accesibilidad](https://drive.google.com/drive/folders/1JoHT-qcSNRxOHbPiSTwbTPl4SHKDl4OB) |
 | Capturas de la app funcionando | [Screenshots — Sprint 2](https://drive.google.com/drive/folders/18NgPTK5_QxEZsZ94wes9vFZT2RAsgS4d) |
-| Historial de ejecuciones | Reportes remotos, metadatos y hashes de integridad de las suites; antecedentes por caso en la columna AD de la planilla. |
+| Historial de ejecuciones | [GitHub Actions — CI](https://github.com/AMMAIA-2026/SangreYa/actions) · [Historial versionado de las evidencias](https://github.com/AMMAIA-2026/SangreYa/commits/develop/tests) · [Metadatos JVM](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/jvm/reportes/ejecucion.json) |
 
 Para ver un reporte HTML, descargarlo o clonar el repositorio y abrirlo en el navegador.
 
-El HTML nativo de Espresso se generó con `TestReport` de Android Gradle Plugin a partir de la ejecución registrada del 12/10; no representa una nueva corrida ni un retest de bugs. Su resumen conserva 3 aprobados, 0 fallos y 0 omitidos.
+El HTML nativo de Espresso se generó con `TestReport` de Android Gradle Plugin a partir de la ejecución registrada del 12/10 y se publicó mediante [PR #195](https://github.com/AMMAIA-2026/SangreYa/pull/195), mergeada a `develop`. Su resumen conserva 3 aprobados, 0 fallos y 0 omitidos. GitHub Actions muestra la CI del proyecto; las corridas manuales de Newman/Espresso y sus antecedentes se documentan en los reportes versionados y en la columna AD de la planilla.
 
 ### Resultados de las pruebas automatizadas
 
@@ -189,7 +189,7 @@ Conteo vigente de la planilla: 221 casos. Las pruebas de API se corrieron el 07/
 - **Bloqueados:** TC-HEALTH-05 (falta dato de prueba) y TC-DASH-05 (requiere base vacía).
 - **Retest de accesibilidad pendiente:** TC-ACC-01 a 05 y TC-ACC-07, que conservan FAIL.
 
-**Cierres de gestión sin retest:** Issue #52 (BUG-015) e Issue #67 (BUG-030) están cerrados como corregidos por decisión del equipo. No se realizarán nuevos retests de estos hallazgos en Sprint 2; TC-ACC-02 y TC-HEALTH-04 conservan sus últimos resultados registrados.
+**Situación actual de gestión:** la consulta del tablero del 13/10/2026 ubica BUG-001 a BUG-033 en **Done** y BUG-034/035 en **Backlog**. Las Issues #52 y #67 están **abiertas**, aunque sus tarjetas están en Done. No se realizarán nuevos retests de esos hallazgos en Sprint 2; TC-ACC-02 y TC-HEALTH-04 conservan sus últimos resultados registrados. Estado de tablero, estado de Issue y resultado de prueba se informan por separado.
 
 
 
@@ -201,7 +201,7 @@ Conteo vigente de la planilla: 221 casos. Las pruebas de API se corrieron el 07/
 - Informe: [Informe de Accesibilidad — Sprint 2](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/Informe%20de%20Accesibilidad%20-%20SangreYa%20Android%20(Sprint%202).pdf)
 - Capturas: [carpeta de evidencias de accesibilidad](https://drive.google.com/drive/folders/1JoHT-qcSNRxOHbPiSTwbTPl4SHKDl4OB)
 
-Se registraron 17 bugs de accesibilidad (BUG-011 a BUG-027). Los principales problemas son áreas táctiles menores a 48 dp, contraste insuficiente, campos y filtros que TalkBack no anuncia correctamente y textos que no crecen con la fuente del sistema. Las correcciones implementadas sin retest no se presentan como una nueva aprobación: la planilla conserva FAIL, excepto TC-ACC-06, que cuenta con un resultado conforme documentado. La severidad de cada caso FAIL se toma del hallazgo de mayor impacto entre sus Issues asociados. TC-ACC-02 se vincula a los Issues #51 y #52; #52 se cerró como corregido, sin nueva ejecución en este sprint. La ejecución de la suite y la consolidación de la auditoría de accesibilidad se centralizan en su responsable, conforme al Plan de Pruebas, y los aportes individuales de diseño/automatización se registran por separado.
+Se registraron 17 bugs de accesibilidad (BUG-011 a BUG-027). Los principales problemas son áreas táctiles menores a 48 dp, contraste insuficiente, campos y filtros que TalkBack no anuncia correctamente y textos que no crecen con la fuente del sistema. La planilla conserva sus últimos resultados, con 6 FAIL y TC-ACC-06 en PASS. La severidad de cada caso FAIL se toma del hallazgo de mayor impacto entre sus Issues asociados. Los 17 bugs están en Done en el tablero consultado, mientras sus Issues permanecen abiertas; ese estado de gestión no representa una nueva ejecución. La suite y la consolidación de la auditoría de accesibilidad se centralizan en su responsable, conforme al Plan de Pruebas, y los aportes individuales de diseño/automatización se registran por separado.
 
 ---
 
@@ -211,43 +211,45 @@ Los bugs se registran como issues en el repo [AplicacionMovil](https://github.co
 
 Columnas del tablero: Backlog, Blocked, To Do, In progress, QA, Failed QA, Done.
 
-| Bug | Título | Caso de prueba | Issue | Estado de gestión / seguimiento |
-|---|---|---|---|---|
-| BUG-001 | Mensaje de error con errores gramaticales | TC-AUTH-12 | [#37](https://github.com/AMMAIA-2026/AplicacionMovil/issues/37) | Done |
-| BUG-002 | Mostrar u ocultar contraseña en Login | TC-AUTH-19 | [#40](https://github.com/AMMAIA-2026/AplicacionMovil/issues/40) | Done |
-| BUG-003 | Email con formato inválido en Login | TC-AUTH-17 | [#41](https://github.com/AMMAIA-2026/AplicacionMovil/issues/41) | Done |
-| BUG-004 | Datos válidos y operación exitosa en Registro | TC-AUTH-01 | [#42](https://github.com/AMMAIA-2026/AplicacionMovil/issues/42) | Done |
-| BUG-005 | DNI con formato inválido en Registro | TC-AUTH-10 | [#43](https://github.com/AMMAIA-2026/AplicacionMovil/issues/43) | Done |
-| BUG-006 | Devolver 403 en lugar de 404 ante datos ajenos | TC-AUTH-31 | [#38](https://github.com/AMMAIA-2026/AplicacionMovil/issues/38) | Done |
-| BUG-007 | Contraseña menor a 10 caracteres en Registro | TC-AUTH-04 | [#44](https://github.com/AMMAIA-2026/AplicacionMovil/issues/44) | Done |
-| BUG-008 | Faltas ortográficas en Registro y Login | – | [#45](https://github.com/AMMAIA-2026/AplicacionMovil/issues/45) | Done |
-| BUG-009 | Hora y fecha incorrectas en vista de contacto (admin) | – | [#46](https://github.com/AMMAIA-2026/AplicacionMovil/issues/46) | Done |
-| BUG-010 | Filtro de campañas activas trae campañas futuras | TC-CAMP-43 | [#47](https://github.com/AMMAIA-2026/AplicacionMovil/issues/47) | Done |
-| BUG-011 | Listas vacías no informan que están vacías | TC-ACC-01 | [#48](https://github.com/AMMAIA-2026/AplicacionMovil/issues/48) | QA |
-| BUG-012 | Botón Volver mide 40 dp (mínimo 48 dp) | TC-ACC-01 | [#49](https://github.com/AMMAIA-2026/AplicacionMovil/issues/49) | QA |
-| BUG-013 | Filtro Respondidos se corta con la fuente al máximo | TC-ACC-01 | [#50](https://github.com/AMMAIA-2026/AplicacionMovil/issues/50) | QA |
-| BUG-014 | TalkBack no permite borrar ni corregir texto en Perfil | TC-ACC-02 | [#51](https://github.com/AMMAIA-2026/AplicacionMovil/issues/51) | QA |
-| BUG-015 | TalkBack no abre el selector de fecha de nacimiento | TC-ACC-02 | [#52](https://github.com/AMMAIA-2026/AplicacionMovil/issues/52) | Cerrado como corregido; sin retest en Sprint 2 |
-| BUG-016 | Los filtros no anuncian cuál está seleccionado | TC-ACC-03 | [#53](https://github.com/AMMAIA-2026/AplicacionMovil/issues/53) | QA |
-| BUG-017 | Íconos de editar y eliminar miden 32 dp y se anuncian igual | TC-ACC-03 | [#54](https://github.com/AMMAIA-2026/AplicacionMovil/issues/54) | QA |
-| BUG-018 | Títulos de pantalla no se anuncian como encabezado | TC-ACC-03 | [#55](https://github.com/AMMAIA-2026/AplicacionMovil/issues/55) | QA |
-| BUG-019 | Contraste insuficiente en etiquetas de estado de campañas | TC-ACC-03 | [#56](https://github.com/AMMAIA-2026/AplicacionMovil/issues/56) | QA |
-| BUG-020 | Gráficos del Dashboard sin descripción accesible | TC-ACC-04 | [#57](https://github.com/AMMAIA-2026/AplicacionMovil/issues/57) | QA |
-| BUG-021 | Textos del Dashboard no crecen con la fuente del sistema | TC-ACC-04 | [#58](https://github.com/AMMAIA-2026/AplicacionMovil/issues/58) | Backlog |
-| BUG-022 | Campos de Login y Registro no anuncian su etiqueta | TC-ACC-05 | [#59](https://github.com/AMMAIA-2026/AplicacionMovil/issues/59) | QA |
-| BUG-023 | Enlaces del Login miden 19 dp de alto | TC-ACC-05 | [#60](https://github.com/AMMAIA-2026/AplicacionMovil/issues/60) | QA |
-| BUG-024 | Botones de mostrar contraseña con poco contraste | TC-ACC-05 | [#61](https://github.com/AMMAIA-2026/AplicacionMovil/issues/61) | QA |
-| BUG-025 | Errores de Login y Registro no identifican el campo | TC-ACC-05 | [#62](https://github.com/AMMAIA-2026/AplicacionMovil/issues/62) | QA |
-| BUG-026 | Botón «Cancelar inscripción» con poco contraste | TC-ACC-06 | [#63](https://github.com/AMMAIA-2026/AplicacionMovil/issues/63) | QA |
-| BUG-027 | Enlace «Contáctanos» mide 21 dp de alto | TC-ACC-07 | [#64](https://github.com/AMMAIA-2026/AplicacionMovil/issues/64) | QA |
-| BUG-028 | Fechas en editar campaña solo se eligen con calendario | TC-CAMP-67 | [#65](https://github.com/AMMAIA-2026/AplicacionMovil/issues/65) | In progress |
-| BUG-029 | Al deseleccionar centro de salud no se borra la ubicación | TC-CAMP-68 | [#66](https://github.com/AMMAIA-2026/AplicacionMovil/issues/66) | QA |
-| BUG-030 | Al cambiar de centro de salud no se borra la ubicación anterior | TC-HEALTH-04 | [#67](https://github.com/AMMAIA-2026/AplicacionMovil/issues/67) | Cerrado como corregido; sin retest en Sprint 2 |
-| BUG-031 | Falta botón «volver» entre inscriptos y detalle de campaña | TC-CAMP-63 | [#68](https://github.com/AMMAIA-2026/AplicacionMovil/issues/68) | QA |
-| BUG-032 | Botones de cancelar ambiguos en el modal de cancelación | TC-CAMP-58 | [#69](https://github.com/AMMAIA-2026/AplicacionMovil/issues/69) | QA |
-| BUG-033 | Falta mensaje «No se hallaron coincidencias» en filtro de campañas | TC-CAMP-62 | [#70](https://github.com/AMMAIA-2026/AplicacionMovil/issues/70) | To Do |
-| BUG-034 | Refresh token anterior sigue válido tras cambiar la contraseña | TC-AUTH-44, TC-PERF-12 |  |  |
-| BUG-035 | Recuperación de contraseña solo con el email | TC-AUTH-45 ||  |
+Consulta completa del tablero público del **13/10/2026**: 92 elementos cargados. Las columnas siguientes reproducen el campo Status del Project y el estado de la Issue por separado; el resultado de prueba se consulta en TestCases.
+
+| Bug | Título | Caso de prueba | Issue | Estado Kanban | Estado Issue |
+|---|---|---|---|---|---|
+| BUG-001 | Mensaje de error con errores gramaticales | TC-AUTH-12 | [#37](https://github.com/AMMAIA-2026/AplicacionMovil/issues/37) | Done | Cerrada |
+| BUG-002 | Mostrar u ocultar contraseña en Login | TC-AUTH-19 | [#40](https://github.com/AMMAIA-2026/AplicacionMovil/issues/40) | Done | Cerrada |
+| BUG-003 | Email con formato inválido en Login | TC-AUTH-17 | [#41](https://github.com/AMMAIA-2026/AplicacionMovil/issues/41) | Done | Cerrada |
+| BUG-004 | Datos válidos y operación exitosa en Registro | TC-AUTH-01 | [#42](https://github.com/AMMAIA-2026/AplicacionMovil/issues/42) | Done | Cerrada |
+| BUG-005 | DNI con formato inválido en Registro | TC-AUTH-10 | [#43](https://github.com/AMMAIA-2026/AplicacionMovil/issues/43) | Done | Cerrada |
+| BUG-006 | Devolver 403 en lugar de 404 ante datos ajenos | TC-AUTH-31 | [#38](https://github.com/AMMAIA-2026/AplicacionMovil/issues/38) | Done | Cerrada |
+| BUG-007 | Contraseña menor a 10 caracteres en Registro | TC-AUTH-04 | [#44](https://github.com/AMMAIA-2026/AplicacionMovil/issues/44) | Done | Cerrada |
+| BUG-008 | Faltas ortográficas en Registro y Login | – | [#45](https://github.com/AMMAIA-2026/AplicacionMovil/issues/45) | Done | Cerrada |
+| BUG-009 | Hora y fecha incorrectas en vista de contacto (admin) | – | [#46](https://github.com/AMMAIA-2026/AplicacionMovil/issues/46) | Done | Cerrada |
+| BUG-010 | Filtro de campañas activas trae campañas futuras | TC-CAMP-43 | [#47](https://github.com/AMMAIA-2026/AplicacionMovil/issues/47) | Done | Cerrada |
+| BUG-011 | Listas vacías no informan que están vacías | TC-ACC-01 | [#48](https://github.com/AMMAIA-2026/AplicacionMovil/issues/48) | Done | Abierta |
+| BUG-012 | Botón Volver mide 40 dp (mínimo 48 dp) | TC-ACC-01 | [#49](https://github.com/AMMAIA-2026/AplicacionMovil/issues/49) | Done | Abierta |
+| BUG-013 | Filtro Respondidos se corta con la fuente al máximo | TC-ACC-01 | [#50](https://github.com/AMMAIA-2026/AplicacionMovil/issues/50) | Done | Abierta |
+| BUG-014 | TalkBack no permite borrar ni corregir texto en Perfil | TC-ACC-02 | [#51](https://github.com/AMMAIA-2026/AplicacionMovil/issues/51) | Done | Abierta |
+| BUG-015 | TalkBack no abre el selector de fecha de nacimiento | TC-ACC-02 | [#52](https://github.com/AMMAIA-2026/AplicacionMovil/issues/52) | Done | Abierta |
+| BUG-016 | Los filtros no anuncian cuál está seleccionado | TC-ACC-03 | [#53](https://github.com/AMMAIA-2026/AplicacionMovil/issues/53) | Done | Abierta |
+| BUG-017 | Íconos de editar y eliminar miden 32 dp y se anuncian igual | TC-ACC-03 | [#54](https://github.com/AMMAIA-2026/AplicacionMovil/issues/54) | Done | Abierta |
+| BUG-018 | Títulos de pantalla no se anuncian como encabezado | TC-ACC-03 | [#55](https://github.com/AMMAIA-2026/AplicacionMovil/issues/55) | Done | Abierta |
+| BUG-019 | Contraste insuficiente en etiquetas de estado de campañas | TC-ACC-03 | [#56](https://github.com/AMMAIA-2026/AplicacionMovil/issues/56) | Done | Abierta |
+| BUG-020 | Gráficos del Dashboard sin descripción accesible | TC-ACC-04 | [#57](https://github.com/AMMAIA-2026/AplicacionMovil/issues/57) | Done | Abierta |
+| BUG-021 | Textos del Dashboard no crecen con la fuente del sistema | TC-ACC-04 | [#58](https://github.com/AMMAIA-2026/AplicacionMovil/issues/58) | Done | Abierta |
+| BUG-022 | Campos de Login y Registro no anuncian su etiqueta | TC-ACC-05 | [#59](https://github.com/AMMAIA-2026/AplicacionMovil/issues/59) | Done | Abierta |
+| BUG-023 | Enlaces del Login miden 19 dp de alto | TC-ACC-05 | [#60](https://github.com/AMMAIA-2026/AplicacionMovil/issues/60) | Done | Abierta |
+| BUG-024 | Botones de mostrar contraseña con poco contraste | TC-ACC-05 | [#61](https://github.com/AMMAIA-2026/AplicacionMovil/issues/61) | Done | Abierta |
+| BUG-025 | Errores de Login y Registro no identifican el campo | TC-ACC-05 | [#62](https://github.com/AMMAIA-2026/AplicacionMovil/issues/62) | Done | Abierta |
+| BUG-026 | Botón «Cancelar inscripción» con poco contraste | TC-ACC-06 | [#63](https://github.com/AMMAIA-2026/AplicacionMovil/issues/63) | Done | Abierta |
+| BUG-027 | Enlace «Contáctanos» mide 21 dp de alto | TC-ACC-07 | [#64](https://github.com/AMMAIA-2026/AplicacionMovil/issues/64) | Done | Abierta |
+| BUG-028 | Fechas en editar campaña solo se eligen con calendario | TC-CAMP-67 | [#65](https://github.com/AMMAIA-2026/AplicacionMovil/issues/65) | Done | Abierta |
+| BUG-029 | Al deseleccionar centro de salud no se borra la ubicación | TC-CAMP-68 | [#66](https://github.com/AMMAIA-2026/AplicacionMovil/issues/66) | Done | Abierta |
+| BUG-030 | Al cambiar de centro de salud no se borra la ubicación anterior | TC-HEALTH-04 | [#67](https://github.com/AMMAIA-2026/AplicacionMovil/issues/67) | Done | Abierta |
+| BUG-031 | Falta botón «volver» entre inscriptos y detalle de campaña | TC-CAMP-63 | [#68](https://github.com/AMMAIA-2026/AplicacionMovil/issues/68) | Done | Abierta |
+| BUG-032 | Botones de cancelar ambiguos en el modal de cancelación | TC-CAMP-58 | [#69](https://github.com/AMMAIA-2026/AplicacionMovil/issues/69) | Done | Abierta |
+| BUG-033 | Falta mensaje «No se hallaron coincidencias» en filtro de campañas | TC-CAMP-62 | [#70](https://github.com/AMMAIA-2026/AplicacionMovil/issues/70) | Done | Abierta |
+| BUG-034 | Refresh token anterior aceptado después del cambio de contraseña | TC-AUTH-44, TC-PERF-12 | [#71](https://github.com/AMMAIA-2026/AplicacionMovil/issues/71) | Backlog | Abierta |
+| BUG-035 | Recuperación por email, alcance académico aceptado | TC-AUTH-45 | [#72](https://github.com/AMMAIA-2026/AplicacionMovil/issues/72) | Backlog | Abierta |
 
 ---
 
@@ -258,3 +260,4 @@ Los siguientes documentos corresponden a Sprint 1 y se conservan únicamente com
 | Documento histórico | Enlace |
 |---|---|
 | Plan de Pruebas de Sprint 1 | [Plan inicial — Sprint 1](https://docs.google.com/document/d/1SqHZRMvFp_QdhtwCAcLgEbuwzHjJbNr_K6naIi4p_ME/edit?tab=t.0) |
+| Planilla de TestCases de Sprint 1 | [Planilla anterior — Sprint 1](https://docs.google.com/spreadsheets/d/1If1C-w9rYqVhN3Flv_mYiHqNhupkBMgO/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true) |

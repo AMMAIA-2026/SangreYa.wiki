@@ -96,7 +96,7 @@ Los casos de seguridad se identifican en la **Planilla de TestCases** con el tag
 
 La planilla reúne pasos, datos, resultados, responsables y frecuencias. Las ejecuciones automatizadas se respaldan con los **reportes Newman**, **JUnit** y **MockWebServer**, asociados a sus casos de prueba.
 
-Se conservan los últimos estados registrados: TC-AUTH-04, TC-AUTH-32, TC-CAMP-05, TC-CONTACT-06 y TC-PERF-05 están PASS. TC-AUTH-45 corresponde al alcance académico aceptado y conserva su resultado documentado. La auditoría periódica de seguridad es distinta de la auditoría de accesibilidad descrita en [Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing).
+Se conservan los últimos estados registrados: TC-AUTH-04, TC-AUTH-32, TC-CAMP-05, TC-CONTACT-06 y TC-PERF-05 están PASS. TC-AUTH-45 corresponde al alcance académico aceptado y conserva su resultado documentado. Su seguimiento se registra en [BUG-035 / Issue #72](https://github.com/AMMAIA-2026/AplicacionMovil/issues/72), en Backlog. La revocación de refresh de TC-AUTH-44 y TC-PERF-12 se vincula a [BUG-034 / Issue #71](https://github.com/AMMAIA-2026/AplicacionMovil/issues/71), también en Backlog. La auditoría periódica de seguridad es distinta de la auditoría de accesibilidad descrita en [Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing).
 
 ## 7. Aportes verificables en el backend
 
