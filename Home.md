@@ -13,7 +13,7 @@ La Messy documentation correspondiente fue aportada en modo privado al docente.
 
 MOBILE:
 
-El video correspondiente a la review del sprint 1 se encuentra disponible aquí [VIDEO PRESENTACIÓN](https://drive.google.com/file/d/1c3HokjB2sjgMhZpe_izRJyHWojE5q-rJ/view?usp=sharing).
+El video correspondiente a la review del sprint 2 se encuentra disponible aquí [VIDEO PRESENTACIÓN](https://drive.google.com/file/d/1c3HokjB2sjgMhZpe_izRJyHWojE5q-rJ/view?usp=sharing).
 
 ***
 
@@ -24,7 +24,7 @@ Este es el [modelo relacional](https://drive.google.com/file/d/1hVsYWQLiu816i-rK
 
 Se presenta el [script de creación y población de la base de datos](https://drive.google.com/file/d/1umWz2HH-WFymDnDgccb-q0msTGD72aN5/view?usp=sharing).
 
-Además, se puede revisar el detalle de los endpoints de backend SangreYa [aquí.](https://drive.google.com/file/d/1rkUuccIhs1VAAaIj93Z1HZ_Dy-T36z7C/view?usp=sharing)
+Además, se puede revisar el detalle de los endpoints de backend SangreYa [aquí](https://drive.google.com/file/d/1rkUuccIhs1VAAaIj93Z1HZ_Dy-T36z7C/view?usp=sharing), actualizado al 15-09-2026.
  
 
 ***
