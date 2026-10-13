@@ -2,7 +2,7 @@
 
 Esta página reúne la estrategia, la ejecución y los resultados de las pruebas de **SangreYa – Aplicación Móvil** (Sprint 2).
 
-**Contenido:** [Documentos](#documentos) · [Estrategia de automatización](#1-estrategia-de-automatización) · [Cómo ejecutar las pruebas](#2-cómo-ejecutar-las-pruebas) · [Resultados y evidencias](#3-resultados-y-evidencias) · [Accesibilidad](#4-accesibilidad) · [Reporte de bugs](#5-reporte-de-bugs)
+**Contenido:** [Documentos](#documentos) · [Estrategia de automatización](#1-estrategia-de-automatización) · [Cómo ejecutar las pruebas](#2-cómo-ejecutar-las-pruebas) · [Resultados y evidencias](#3-resultados-y-evidencias) · [Accesibilidad](#4-accesibilidad) · [Reporte de bugs](#5-reporte-de-bugs) · [Histórico de Sprint 1](#6-documentación-histórica--sprint-1)
 
 ---
 
@@ -10,11 +10,16 @@ Esta página reúne la estrategia, la ejecución y los resultados de las pruebas
 
 | Documento | Enlace |
 |---|---|
-| Plan de Pruebas | [Plan de Pruebas de la app](https://docs.google.com/document/d/1SqHZRMvFp_QdhtwCAcLgEbuwzHjJbNr_K6naIi4p_ME/edit?tab=t.0) |
+| Plan de Pruebas vigente — Sprint 2 | [Plan de Pruebas de Sprint 2](https://docs.google.com/document/d/1nX0RaEZ0iS97L5eH-PgFRqjsaJ-ULC8T/edit) |
 | Planilla de Test Cases | [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit?gid=1419516657#gid=1419516657) |
-| Matriz de Trazabilidad | [Matriz de Trazabilidad](https://docs.google.com/document/d/1sjQ0EV8onIhpjfB1RTTe-kn7KUVZ31neXfdN1ESxLvY/edit?usp=sharing) |
+| Requerimientos, HU y CA | [IEEE830](https://docs.google.com/document/d/17GDZtD1AhvdwksJffq-Q_G9Wtvm5zMUh/edit) |
+| Trazabilidad de Testing | [Planilla: HU/RF/CA → caso → test automatizado → última ejecución → bug](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit?gid=1419516657&range=R3:AA61) |
 | Evidencias automatizadas | [Carpeta `tests/` del repositorio](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests) |
 | Tablero Kanban | [SangreYa – Aplicación Móvil](https://github.com/orgs/AMMAIA-2026/projects/3) |
+
+La planilla es la referencia del número y estado de los casos. La trazabilidad utiliza los identificadores del IEEE830: columna **R** (RF/HU/CA/RNF), **A** (caso), **X** (test automatizado), **H y N** (estado y última ejecución/revisión) y **AA** (bug/Issue). Cuando no existe un criterio específico, se conserva **Sin trazabilidad explícita** junto con el vínculo funcional o no funcional disponible. **RNF-03** identifica protección de contraseñas; **RNF-04**, autenticación y expiración JWT; **RNF-10**, accesibilidad.
+
+Los casos de seguridad integrados en esta planilla se referencian desde la sección de Ciberseguridad. La [matriz de políticas y controles](https://docs.google.com/document/d/1sjQ0EV8onIhpjfB1RTTe-kn7KUVZ31neXfdN1ESxLvY/edit?usp=sharing) es documentación complementaria de esa materia.
 
 ---
 
@@ -22,7 +27,7 @@ Esta página reúne la estrategia, la ejecución y los resultados de las pruebas
 
 | Capa | Herramienta | Tests | Casos de la planilla | Estado |
 |---|---|---|---|---|
-| UI (end-to-end) | Espresso | 0 | TC-UI-01 a 03 | Planificadas, sin implementar |
+| UI instrumentada | Espresso + Screen Objects + Idling Resources | 3 flujos | TC-UI-01 a 03 | 3/3 aprobados el 12/10 |
 | API | Postman + Newman | 147 requests, 1.197 aserciones | 120 casos | Ejecutadas el 07/10 |
 | Integración | JUnit + MockWebServer | 5 | TC-NET-01 a 05 | 5/5 aprobadas el 09/10 |
 | Unitarias | JUnit + Mockito | 24 | TC-UNIT-01 a 15 | 24/24 aprobadas el 09/10 |
@@ -34,12 +39,15 @@ La base de la pirámide son las pruebas de API: es donde viven las reglas de seg
 - **API (Newman):** autenticación, roles y permisos, campañas, inscripciones, perfil, contacto, centros de salud y dashboard. Cada request valida el código HTTP, el contrato de la respuesta y un tiempo máximo de 800 ms.
 - **Unitarias (JUnit):** validadores (contraseña, perfil, campañas), mappers y ViewModels de login y perfil.
 - **Integración (MockWebServer):** el cliente HTTP de la app contra un servidor simulado, para comprobar cómo la app interpreta respuestas 200, 401 y errores sin depender del backend real.
+- **UI instrumentada (Espresso):** registro y login; CRUD administrativo de campañas; consulta de campaña e inscripción, con comprobaciones de persistencia y prevención de duplicados.
 
 **Qué dejamos manual:**
 
-- **Accesibilidad:** TalkBack, tamaño de fuente, contraste y áreas táctiles. Requieren el criterio de una persona usando el dispositivo.
-- **Flujos completos en pantalla y revisión visual de textos:** las pruebas Espresso (TC-UI-01 a 03) están planificadas pero todavía no se implementaron.
-- **Errores HTTP 500 y timeout desde el dispositivo** (TC-AUTH-39 y TC-CAMP-45): no se pueden provocar contra el servidor real.
+- **Accesibilidad:** revisión manual con TalkBack y análisis de las capturas de Scanner, complementados por Accessibility Test Framework.
+- **Navegación, logout, conservación de filtros y otras verificaciones móviles:** son automatizables; se decidió mantener manual por costo o prioridad en Sprint 2.
+- **Errores desde el dispositivo:** TC-AUTH-39 y TC-CAMP-45 conservan el resultado registrado en la planilla; las variantes HTTP 500/timeout se documentan en sus comentarios. El cliente HTTP también se comprueba mediante MockWebServer.
+
+UI Automator no aplica al alcance del build documentado en el plan vigente, sin permisos runtime ni interacción con otras apps. Appium se considera deseable.
 
 ---
 
@@ -53,7 +61,9 @@ La base de la pirámide son las pruebas de API: es donde viven las reglas de seg
 | Gradle | 8.0 (incluido con el wrapper `gradlew`) |
 | Android Gradle Plugin | 8.1.0 |
 | Android SDK | API 33 (`compileSdk` y `targetSdk`); mínimo API 24 |
-| Emulador (pruebas manuales) | COMPLETAR, con API 24 o superior |
+| Emulador de la corrida Espresso | Pixel 3a, API 36 / Android 16 |
+| Aplicación bajo prueba | SangreYa Mobile 1.0, versionCode 1 |
+| Backend bajo prueba | Deploy QA: https://sangreyaispc.pythonanywhere.com/ |
 | Node.js y Newman | `npm install -g newman` |
 | Python 3 | Para la limpieza de datos de Newman y la sanitización de evidencias |
 
@@ -109,7 +119,12 @@ python tests/Sanitize-Evidence.py --check
 | Reporte JUnit navegable (debug, release y cobertura) | [`tests/jvm/reportes/`](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/jvm/reportes) |
 | Resumen de la corrida JUnit | [`resumen.md`](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/jvm/reportes/resumen.md) |
 | Reporte Newman (HTML y JUnit XML) | [`tests/api/Newman/reportes/`](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/api/Newman/reportes) |
-| Historial de ejecuciones | El proyecto todavía no tiene pipeline de GitHub Actions. Las corridas se ejecutan localmente y su evidencia sanitizada se versiona en el repositorio, con hashes de integridad (`sha256.json`). |
+| Resultado Espresso | [`tests/ui/espresso/junit.xml`](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/junit.xml) |
+| Informe de Accesibilidad | [Informe de Accesibilidad — Sprint 2](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/Informe%20de%20Accesibilidad%20-%20SangreYa%20Android%20(Sprint%202).pdf) |
+| Evidencia manual por caso | [Carpeta de evidencias](https://drive.google.com/drive/folders/17ZOg737M0Kjz431dxfRPFz92cK1aUGRw) |
+| Evidencia de accesibilidad | [Carpeta de accesibilidad](https://drive.google.com/drive/folders/1JoHT-qcSNRxOHbPiSTwbTPl4SHKDl4OB) |
+| Capturas de la app funcionando | [Screenshots — Sprint 2](https://drive.google.com/drive/folders/18NgPTK5_QxEZsZ94wes9vFZT2RAsgS4d) |
+| Historial de ejecuciones | Reportes remotos, metadatos y hashes de integridad de las suites; antecedentes por caso en la columna AD de la planilla. |
 
 Para ver un reporte HTML, descargarlo o clonar el repositorio y abrirlo en el navegador.
 
@@ -119,50 +134,53 @@ Para ver un reporte HTML, descargarlo o clonar el repositorio y abrirlo en el na
 |---|---|---|
 | JUnit + MockWebServer | 09/10/2026 | 29/29 aprobadas en debug y 29/29 en release. Cobertura: 7,48 % de líneas y 9,59 % de ramas. |
 | Newman | 07/10/2026 | 1.197 aserciones: 1.160 aprobadas y 37 fallidas. 32 son por superar los 800 ms; las 5 restantes corresponden a BUG-034 y BUG-035. |
+| Espresso | 12/10/2026 | 3 flujos aprobados; 0 fallos y 0 omitidos. Registro/login, CRUD de campañas y consulta/inscripción. |
 
 ### Resultados por módulo (planilla de casos)
 
-Conteo según la planilla de casos de prueba al 11/10/2026. Las pruebas de API se corrieron el 07/10, las unitarias y de integración el 09/10, y las manuales entre el 28/09 y el 11/10.
+Conteo vigente de la planilla: 221 casos. Las pruebas de API se corrieron el 07/10, las unitarias y de integración el 09/10, y los tres flujos Espresso el 12/10. Cada caso conserva su fecha y resultado documentados.
 
 | Módulo | Casos | PASS | FAIL | NOT RUN | BLOCKED | N/A |
 |---|---|---|---|---|---|---|
-| Auth | 58 | 53 | 2 | 1 | 0 | 2 |
-| Campañas | 40 | 37 | 1 | 2 | 0 | 0 |
+| Auth | 58 | 54 | 2 | 0 | 0 | 2 |
+| Campañas | 40 | 38 | 1 | 1 | 0 | 0 |
 | Contacto | 23 | 23 | 0 | 0 | 0 | 0 |
 | Perfil Usuario | 26 | 23 | 1 | 2 | 0 | 0 |
 | Centros de Salud | 6 | 4 | 1 | 0 | 1 | 0 |
-| Inscripciones | 48 | 46 | 0 | 2 | 0 | 0 |
+| Inscripciones | 48 | 47 | 0 | 1 | 0 | 0 |
 | Dashboard | 13 | 12 | 0 | 0 | 1 | 0 |
-| Accesibilidad | 7 | 0 | 3 | 4 | 0 | 0 |
-| **Total** | **221** | **198** | **8** | **11** | **2** | **2** |
+| Accesibilidad | 7 | 1 | 6 | 0 | 0 | 0 |
+| **Total** | **221** | **202** | **11** | **4** | **2** | **2** |
 
-- Se ejecutaron **206 de los 219 casos aplicables (94 %)**.
-- De los casos ejecutados, **198 pasaron (96 %)**.
+- Los estados registrados incluyen **213 de los 219 casos aplicables en PASS/FAIL (97,3 %)**.
+- De los casos con resultado PASS/FAIL, **202 están PASS (94,8 %)**.
+- **NOT RUN y BLOCKED** son estados admitidos y justificados; se informan por separado y no se contabilizan como PASS. Los casos corregidos sin retest conservan su último estado documentado.
 - Los 2 casos N/A (TC-AUTH-11 y 13) corresponden al grupo sanguíneo, un requisito que se retiró.
 
 ### Casos fallidos y su bug
 
 | Caso | Qué falló | Bug |
 |---|---|---|
-| TC-AUTH-44 | Después de cambiar la contraseña, el refresh token anterior sigue siendo válido | BUG-034 |
-| TC-PERF-12 | Mismo problema al cambiar la contraseña desde el perfil | BUG-034 |
-| TC-AUTH-45 | La recuperación de contraseña funciona solo con el email (riesgo académico aceptado por el equipo) | BUG-035 |
+| TC-AUTH-44 | El refresh token anterior sigue válido después del cambio de contraseña; severidad Media | BUG-034 |
+| TC-PERF-12 | Mismo resultado en el cambio de contraseña desde el perfil; severidad Media | BUG-034 |
+| TC-AUTH-45 | Recuperación por email; alcance académico aceptado y conversado con las docentes | BUG-035 |
 | TC-CAMP-68 | Al quitar el centro de salud se mantiene su dirección | BUG-029|
 | TC-HEALTH-04 | Al cambiar de centro de salud se mantiene la dirección del anterior |BUG-030|
-| TC-ACC-02, 03 y 04 | Problemas de accesibilidad en Perfil, Campañas y Dashboard | BUG-014 a BUG-021 |
+| TC-ACC-01 a 05 y TC-ACC-07 | Hallazgos de accesibilidad corregidos, pendientes de retest; se conserva FAIL | BUG-011 a BUG-025 y BUG-027 |
 
 ### Análisis
 
-- **Seguridad.** Pasaron los controles de acceso, roles, hash de contraseñas, inyección SQL y límite de intentos. Fallan la revocación de tokens después de cambiar la contraseña y la recuperación solo con email.
+- **Pruebas de seguridad integradas.** La planilla conserva los resultados de acceso, roles, hash de contraseñas, inyección SQL y límite de intentos. TC-AUTH-44 y TC-PERF-12 mantienen FAIL y severidad Media; TC-AUTH-45 corresponde al alcance académico acordado. La documentación de políticas pertenece a Ciberseguridad.
 - **Rendimiento.** 32 aserciones de Newman cumplieron lo funcional pero superaron el límite de 800 ms (tardaron entre 1,1 y 3 segundos). Lo atribuimos al servidor de prueba gratuito y queda como observación.
-- **Accesibilidad.** Es el módulo más débil: 3 casos fallidos y 4 sin ejecutar, con 17 bugs registrados (ver [sección 4](#4-accesibilidad)).
-- **Automatización.** Las 29 pruebas JVM pasan, pero la cobertura de código es baja (7,48 % de líneas), porque las Activities no tienen pruebas. Las pruebas Espresso todavía no se implementaron.
+- **Accesibilidad.** 6 FAIL pendientes de retest y 1 PASS (TC-ACC-06), cuyo resultado documenta conformidad; 17 bugs registrados (ver [sección 4](#4-accesibilidad)).
+- **Automatización.** Pasaron los 24 métodos unitarios, las 5 pruebas de integración y los 3 flujos Espresso. La cobertura JVM es global: 7,48 % de líneas y 9,59 % de ramas; la ejecución instrumentada se informa por separado.
 - **Limitaciones.** No se pudieron simular errores HTTP 500 ni timeout desde el dispositivo (TC-AUTH-39 y TC-CAMP-45). Falta una campaña con centro de salud o cupo vacío para TC-CAMP-47 y TC-HEALTH-05.
 
 ### Pendientes
 
-- **Sin ejecutar:** TC-UI-01, 02 y 03, TC-CAMP-48 y 60, TC-PERF-20 y 21, TC-ACC-01, 05, 06 y 07.
+- **Sin ejecutar:** TC-CAMP-48 y 60, TC-PERF-20 y 21.
 - **Bloqueados:** TC-HEALTH-05 (falta dato de prueba) y TC-DASH-05 (requiere base vacía).
+- **Retest de accesibilidad pendiente:** TC-ACC-01 a 05 y TC-ACC-07, que conservan FAIL.
 
 
 
@@ -171,8 +189,10 @@ Conteo según la planilla de casos de prueba al 11/10/2026. Las pruebas de API s
 ## 4. Accesibilidad
 
 - Issues: [issues con la etiqueta `accesibilidad`](https://github.com/AMMAIA-2026/AplicacionMovil/issues?q=label%3Aaccesibilidad)
+- Informe: [Informe de Accesibilidad — Sprint 2](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/Informe%20de%20Accesibilidad%20-%20SangreYa%20Android%20(Sprint%202).pdf)
+- Capturas: [carpeta de evidencias de accesibilidad](https://drive.google.com/drive/folders/1JoHT-qcSNRxOHbPiSTwbTPl4SHKDl4OB)
 
-Se registraron 17 bugs de accesibilidad (BUG-011 a BUG-027). Los principales problemas son áreas táctiles menores a 48 dp, contraste insuficiente, campos y filtros que TalkBack no anuncia correctamente y textos que no crecen con la fuente del sistema. 16 están en QA y 1 en Backlog (BUG-021).
+Se registraron 17 bugs de accesibilidad (BUG-011 a BUG-027). Los principales problemas son áreas táctiles menores a 48 dp, contraste insuficiente, campos y filtros que TalkBack no anuncia correctamente y textos que no crecen con la fuente del sistema. Las correcciones implementadas sin retest no se presentan como una nueva aprobación: la planilla conserva FAIL, excepto TC-ACC-06, que cuenta con un resultado conforme documentado. La severidad de cada caso FAIL se toma del hallazgo de mayor impacto entre sus Issues asociados. TC-ACC-02 se vincula a los Issues #51 y #52.
 
 ---
 
@@ -219,3 +239,13 @@ Columnas del tablero: Backlog, Blocked, To Do, In progress, QA, Failed QA, Done.
 | BUG-033 | Falta mensaje «No se hallaron coincidencias» en filtro de campañas | TC-CAMP-62 | [#70](https://github.com/AMMAIA-2026/AplicacionMovil/issues/70) | To Do |
 | BUG-034 | Refresh token anterior sigue válido tras cambiar la contraseña | TC-AUTH-44, TC-PERF-12 |  |  |
 | BUG-035 | Recuperación de contraseña solo con el email | TC-AUTH-45 ||  |
+
+---
+
+## 6. Documentación histórica — Sprint 1
+
+Los siguientes documentos corresponden a Sprint 1 y se conservan únicamente como antecedentes. El plan vigente de Sprint 2 y los estados actuales de los casos se consultan en [Documentos](#documentos).
+
+| Documento histórico | Enlace |
+|---|---|
+| Plan de Pruebas de Sprint 1 | [Plan inicial — Sprint 1](https://docs.google.com/document/d/1SqHZRMvFp_QdhtwCAcLgEbuwzHjJbNr_K6naIi4p_ME/edit?tab=t.0) |
