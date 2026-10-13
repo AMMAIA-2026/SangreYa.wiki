@@ -6,19 +6,23 @@ Esta página resume las políticas, implementaciones y pruebas de seguridad de S
 
 Se recuperan las políticas del Sprint 1 y se documentan los controles del backend y su integración con la aplicación móvil en el contexto académico del proyecto.
 
+La planificación de calidad se consulta en el [Plan de Pruebas de Sprint 2](https://docs.google.com/document/d/1nX0RaEZ0iS97L5eH-PgFRqjsaJ-ULC8T/edit) y en la [Planilla de TestCases](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit?gid=1419516657#gid=1419516657). El documento de Ciberseguridad y el Plan de Pruebas son referencias distintas y complementarias.
+
 ## 2. Políticas, responsables y frecuencias
 
 | Política | Control documentado | Responsables de revisión | Frecuencia |
 | --- | --- | --- | --- |
 | Contraseñas y almacenamiento de credenciales | Mínimo 10 caracteres, mayúscula, minúscula, número y símbolo; hash de Django; contraseñas excluidas de respuestas y logs. | Irina Pirles; revisión cruzada de Vanessa Marcela Villanueva Casini; monitoreo de login con Melina Belén Bruvera. | Cada sprint/release y ante cambios de validación; monitoreo semanal de fallos de login. |
 | Identidad, roles y propiedad de recursos | Identidad válida por defecto, funciones administrativas por rol y acceso del usuario estándar a sus propios datos e inscripciones. | Astrid Ana Luppi y Melina Belén Bruvera; Abigail Yazmin Picone Ambrosioni revisa contactos/datos. | Cada PR de endpoints/permisos, cada sprint y antes de release; muestreo semanal de denegaciones. |
-| Sesiones y tokens | Access JWT de 60 minutos, refresh de un día, rotación y blacklist; token_version ante cambio de contraseña; access en memoria y refresh cifrado en Android. | Melina Belén Bruvera y Vanessa Marcela Villanueva Casini; Guillermo Mauricio Diván revisa el almacenamiento Android. | Cada sprint/release y modificación de autenticación/sesión; revisión mensual del almacenamiento Android. |
+| Sesiones y tokens | Access JWT de 60 minutos, refresh de un día, rotación y blacklist; token_version ante cambio de contraseña; access en memoria y refresh cifrado en Android. El resultado de revocación se informa por caso según la última corrida. | Melina Belén Bruvera y Vanessa Marcela Villanueva Casini; Guillermo Mauricio Diván revisa el almacenamiento Android. | Cada sprint/release y modificación de autenticación/sesión; revisión mensual del almacenamiento Android. |
 | Recuperación y limitación de intentos | Recuperación académica por email con respuesta genérica; throttling de login y recuperación. La comprobación de posesión del correo mediante token se contempla para futuros sprints. | Guillermo Mauricio Diván realiza la corrección backend y Astrid Ana Luppi revisa la integración; el equipo completo conoce el riesgo académico documentado. | Antes de cada release y cambio de recuperación; monitoreo semanal de 429 y reacción ante ráfagas. |
 | Datos personales, integridad y minimización | Datos necesarios según el rol, validación de formatos y unicidad, inscripción propia y prevención de duplicados; sin grupo sanguíneo en esta versión. | Abigail Yazmin Picone Ambrosioni y Astrid Ana Luppi. | Cada campo/endpoint nuevo, cada sprint y release; muestreo semanal de respuestas/logs. |
 | Secretos, configuración y canal seguro | Secretos fuera del código, DEBUG desactivado en hosting, hosts/orígenes explícitos y HTTPS para la app móvil. | Guillermo Mauricio Diván y Melina Belén Bruvera. | Cada PR de configuración, cada despliegue y mensualmente; verificación TLS/hosts/DEBUG antes de release. |
 | Logs, monitoreo, auditoría y disponibilidad | Registro de eventos de seguridad, exclusión de contraseñas y tokens, revisión de registros y documentación de incidentes. | Melina Belén Bruvera y Abigail Yazmin Picone Ambrosioni realizan monitoreo; Astrid Ana Luppi coordina auditoría; Guillermo Mauricio Diván consolida evidencias. | Monitoreo semanal; auditoría mensual y previa a release. |
 
 La gestión informada de dependencias se recoge en el Documento de Ciberseguridad mediante la revisión e identificación de la función de las librerías del backend.
+
+Los responsables de política coordinan revisión, monitoreo o auditoría con la frecuencia asignada. El responsable de un caso de seguridad organiza su prueba periódica y seguimiento; el ejecutor de la última corrida se registra por separado en la columna **M** de TestCases. Las frecuencias expresan la programación de revisión, mientras que fechas, resultados y evidencias describen las actividades efectivamente documentadas.
 
 **Limitación académica de recuperación:** se conserva el recorrido por email para la instancia piloto, según lo documentado por el equipo. La implementación de un token temporal de un solo uso enviado al correo se plantea para futuros sprints. El throttling está implementado; el cache compartido y la IP confiable del proxy requieren comprobación en hosting.
 
@@ -48,6 +52,8 @@ Riesgos: acceso no autorizado a endpoints, tokens de larga duración, reutilizac
 
 Controles: VersionedJWTAuthentication, IsAuthenticated por default, SIMPLE_JWT con rotación y blacklist de refresh tokens. Evidencia: settings.py líneas 157-173.
 
+**Resultado vigente de sesiones:** TC-AUTH-26 documenta limpieza local al cerrar sesión y TC-AUTH-27/29 la renovación/rotación. En Newman del 07/10/2026, **TC-AUTH-44 y TC-PERF-12 mantienen FAIL de severidad Media** porque el refresh anterior al cambio de contraseña recibió HTTP 200. La implementación del control y su resultado comprobado se documentan por separado; la revocación completa tras el cambio no se presenta como aprobada.
+
 La app utiliza JWT con SimpleJWT y envía `Authorization: Bearer <access>` en solicitudes protegidas. El backend obtiene el usuario autenticado y aplica permisos por rol y por propiedad del recurso.
 
 Los perfiles documentados son **Usuario Estándar** y **Administrador**; el visitante es una situación sin autenticación. El usuario estándar gestiona su perfil e inscripciones propias, y el administrador accede a las funciones de gestión correspondientes.
@@ -69,7 +75,7 @@ Cada registro contiene fecha y hora, usuario autenticado o identificador anónim
 ### Monitoreo y auditoría
 
 - **Monitoreo semanal:** Melina Belén Bruvera y Abigail Yazmin Picone Ambrosioni revisan fallos de login y denegaciones; complementan con los access logs del hosting para 429 y 5xx.
-- **Ante anomalías:** se abre una incidencia, se conserva un extracto mínimo, se revisan patrón y alcance, se aplica la corrección y se comprueba mediante regresión.
+- **Ante anomalías:** se abre una incidencia, se conserva un extracto mínimo y se revisan patrón y alcance. Se documenta la corrección y se programa su verificación según prioridad, tiempo y recursos; si queda sin retest, se conserva el último resultado registrado.
 - **Auditoría mensual y antes de release:** Astrid Ana Luppi coordina la revisión; Guillermo Mauricio Diván consolida resultados e Irina Pirles revisa la conclusión.
 - **Conservación:** los archivos rotan por tamaño, con cinco backups. La retención de hasta 30 días se documenta como propuesta para el piloto.
 
@@ -77,7 +83,7 @@ Las capturas y los ejemplos de eventos se conservan en el Documento de Cibersegu
 
 ## 6. Testing de seguridad
 
-Los casos de seguridad se identifican en la **Planilla de TestCases** con el tag `#Ciberseguridad`. La asignación de pruebas y frecuencias queda explícita en el documento:
+Los casos de seguridad se identifican en la **Planilla de TestCases** con el tag `#Ciberseguridad`. Las siguientes asignaciones y frecuencias coinciden con el documento de Ciberseguridad y con la columna **AC** de la planilla:
 
 | Responsable de prueba | Caso | Política relacionada | Frecuencia |
 | --- | --- | --- | --- |
@@ -89,6 +95,8 @@ Los casos de seguridad se identifican en la **Planilla de TestCases** con el tag
 | Astrid Ana Luppi | TC-PERF-05 | Propiedad del perfil / IDOR | Cada Sprint/release y cambio de autorización/ID de recurso. |
 
 La planilla reúne pasos, datos, resultados, responsables y frecuencias. Las ejecuciones automatizadas se respaldan con los **reportes Newman**, **JUnit** y **MockWebServer**, asociados a sus casos de prueba.
+
+Se conservan los últimos estados registrados: TC-AUTH-04, TC-AUTH-32, TC-CAMP-05, TC-CONTACT-06 y TC-PERF-05 están PASS. TC-AUTH-45 corresponde al alcance académico aceptado y conserva su resultado documentado. La auditoría periódica de seguridad es distinta de la auditoría de accesibilidad descrita en [Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing).
 
 ## 7. Aportes verificables en el backend
 
