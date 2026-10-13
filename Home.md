@@ -2,7 +2,7 @@ GESTIÓN DEL PROYECTO:
 
 Para detalle de los registros de las ceremonias scrum y demás reuniones, revisar [el apartado correspondiente](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum).
 
-Documentación: [IEEE-830  del proyecto](https://docs.google.com/document/d/17GDZtD1AhvdwksJffq-Q_G9Wtvm5zMUh/edit) y [README](https://github.com/AMMAIA-2026/SangreYa#sangreya-android)
+Documentación: [IEEE-830 del proyecto](https://docs.google.com/document/d/1lo2YI6ZWAAM3bIxZ0SA_7kyJtbQXkogg/edit) y [README](https://github.com/AMMAIA-2026/SangreYa#sangreya-android)
 
 Anexo a la [issue](https://github.com/orgs/AMMAIA-2026/projects/3/views/1?pane=issue&itemId=250535909&issue=AMMAIA-2026%7CSangreYa%7C59) donde figuran puntajes planning 1 y la [planilla que lo sintetiza](https://github.com/AMMAIA-2026/SangreYa/wiki/Bitacora).
 
