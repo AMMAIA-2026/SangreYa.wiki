@@ -1,6 +1,6 @@
-# Retrospective (13 10 2026)
+# Retrospective
 
-## //2026 - Sprint 2 - Equipo completo.
+## 13/10/2026 - Sprint 2 - Equipo completo.
 
 ## Retrospective
 
