@@ -30,7 +30,7 @@ Las [políticas, responsables y frecuencias](https://github.com/AMMAIA-2026/Sang
 | Capa | Herramienta | Tests | Casos de la planilla | Estado |
 |---|---|---|---|---|
 | UI instrumentada | Espresso + Screen Objects + Idling Resources | 3 flujos | TC-UI-01 a 03 | 3/3 aprobados el 12/10 |
-| API | Postman + Newman | 147 requests, 1.197 aserciones | 120 casos | Ejecutadas el 07/10 |
+| API | Postman + Newman | 147 suites de requests, 1.197 aserciones | 120 casos | Última ejecución documentada: 07/10/2026 |
 | Integración | JUnit + MockWebServer | 5 | TC-NET-01 a 05 | 5/5 aprobadas el 09/10 |
 | Unitarias | JUnit + Mockito | 24 | TC-UNIT-01 a 15 | 24/24 aprobadas el 09/10 |
 
@@ -68,8 +68,8 @@ UI Automator no aplica al alcance del build documentado en el plan vigente, sin 
 | Emulador de la corrida Espresso | Pixel 3a, API 36 / Android 16 |
 | Aplicación bajo prueba | SangreYa Mobile 1.0, versionCode 1 |
 | Backend bajo prueba | Deploy QA: https://sangreyaispc.pythonanywhere.com/ |
-| Node.js y Newman | `npm install -g newman` |
-| Python 3 | Para la limpieza de datos de Newman y la sanitización de evidencias |
+| Node.js, Newman y reporter HTML | `npm install -g newman newman-reporter-html` |
+| Python 3 | Para la limpieza de datos de Newman |
 
 ### Configuración de `local.properties`
 
@@ -105,13 +105,6 @@ Git ignora todos los archivos `*.private.*`.
 
 > **Importante:** el script de Newman crea y modifica datos en el backend de prueba, y al final los limpia. No correrlo sin el environment privado completo.
 
-Después de cada corrida, sanitizar y verificar la evidencia antes de subirla:
-
-```bash
-python tests/Sanitize-Evidence.py --write
-python tests/Sanitize-Evidence.py --check
-```
-
 ---
 
 ## 3. Resultados y evidencias
@@ -120,10 +113,10 @@ python tests/Sanitize-Evidence.py --check
 
 | Evidencia | Enlace |
 |---|---|
-| Reporte JUnit navegable (debug, release y cobertura) | [`tests/jvm/reportes/`](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/jvm/reportes) |
+| Reporte JUnit (debug, release y cobertura) | [Vista legible en esta página](#junit-y-mockwebserver) · [Archivos originales](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/jvm/reportes) |
 | Resumen de la corrida JUnit | [`resumen.md`](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/jvm/reportes/resumen.md) |
-| Reporte Newman (HTML y JUnit XML) | [`tests/api/Newman/reportes/`](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/api/Newman/reportes) |
-| Resultado Espresso | [`tests/ui/espresso/junit.xml`](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/junit.xml) |
+| Reporte Newman (HTML y JUnit XML) | [Vista legible en esta página](#newman) · [Archivos originales](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/api/Newman/reportes) |
+| Resultado Espresso | [Vista legible por flujo en esta página](#espresso) · [JUnit XML](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/junit.xml) |
 | HTML nativo de flujos críticos Espresso | [Reporte HTML de Gradle](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/html/index.html) · [Detalle de los tres métodos](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/html/com.ammaia_ispc.sangreyamobile.tests.CriticalFlowsTest.html) |
 | Informe de Accesibilidad | [Informe de Accesibilidad — Sprint 2](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/Informe%20de%20Accesibilidad%20-%20SangreYa%20Android%20(Sprint%202).pdf) |
 | Evidencia manual por caso | [Carpeta de evidencias](https://drive.google.com/drive/folders/17ZOg737M0Kjz431dxfRPFz92cK1aUGRw) |
@@ -131,7 +124,7 @@ python tests/Sanitize-Evidence.py --check
 | Capturas de la app funcionando | [Screenshots — Sprint 2](https://drive.google.com/drive/folders/18NgPTK5_QxEZsZ94wes9vFZT2RAsgS4d) |
 | Historial de ejecuciones | [GitHub Actions — CI](https://github.com/AMMAIA-2026/SangreYa/actions) · [Historial versionado de las evidencias](https://github.com/AMMAIA-2026/SangreYa/commits/develop/tests) · [Metadatos JVM](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/jvm/reportes/ejecucion.json) |
 
-Para ver un reporte HTML, descargarlo o clonar el repositorio y abrirlo en el navegador.
+Las tablas siguientes presentan los resultados de las corridas referenciadas en la planilla vigente: resumen, cobertura y detalle de los flujos críticos. Se pueden revisar directamente en la Wiki; para Newman se utiliza el JUnit XML que respalda los resultados por caso. Para abrir los HTML completos con su formato y navegación, descargar el repositorio como ZIP desde **Code → Download ZIP**, extraerlo y abrir `tests/jvm/reportes/indice.html`, `tests/api/Newman/reportes/reporte.html` o `tests/ui/espresso/html/index.html`, conservando sus carpetas CSS/JS. GitHub muestra esos archivos HTML como código fuente.
 
 El HTML nativo de Espresso se generó con `TestReport` de Android Gradle Plugin a partir de la ejecución registrada del 12/10 y se publicó mediante [PR #195](https://github.com/AMMAIA-2026/SangreYa/pull/195), mergeada a `develop`. Su resumen conserva 3 aprobados, 0 fallos y 0 omitidos. GitHub Actions muestra la CI del proyecto; las corridas manuales de Newman/Espresso y sus antecedentes se documentan en los reportes versionados y en la columna AD de la planilla.
 
@@ -143,9 +136,63 @@ El HTML nativo de Espresso se generó con `TestReport` de Android Gradle Plugin 
 | Newman | 07/10/2026 | 1.197 aserciones: 1.160 aprobadas y 37 fallidas. 32 son por superar los 800 ms; las 5 restantes corresponden a BUG-034 y BUG-035. |
 | Espresso | 12/10/2026 | 3 flujos aprobados; 0 fallos y 0 omitidos. Registro/login, CRUD de campañas y consulta/inscripción. |
 
+#### JUnit y MockWebServer
+
+Ejecución del **09/10/2026**, correspondiente a **20 casos y 29 métodos**. Los totales del HTML de Gradle son:
+
+| Variante | Tests | Aprobados | Fallos | Omitidos | Duración | Éxito |
+|---|---|---|---|---|---|---|
+| Debug | 29 | 29 | 0 | 0 | 3,117 s | 100 % |
+| Release | 29 | 29 | 0 | 0 | 3,070 s | 100 % |
+
+En cada variante se ejecutaron **24 métodos unitarios** y **5 con MockWebServer**. Los casos TC-UNIT-01 a 13 tienen un método cada uno; TC-UNIT-14 tiene ocho y TC-UNIT-15 tiene tres. Los cinco casos TC-NET tienen un método cada uno. Todos aprobaron en debug y release.
+
+| Cobertura JaCoCo debug | Cubiertos / total | Porcentaje |
+|---|---|---|
+| Líneas | 235 / 3.140 | 7,48 % |
+| Ramas | 101 / 1.053 | 9,59 % |
+
+La cobertura es global sobre las clases de producción compiladas en debug, incluidas las Activities y el código no ejercitado; no es cobertura aislada por caso. El [resumen por los 20 casos](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/jvm/reportes/resumen.md) también se puede leer online.
+
+#### Newman
+
+La **última ejecución documentada de Newman es del 07/10/2026** y corresponde a los **120 casos automatizados de API de la planilla vigente**. El [JUnit XML de esa corrida](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/api/Newman/reportes/junit.xml) respalda sus resultados por caso:
+
+| Medida | Resultado |
+|---|---|
+| Casos de la planilla | 120 |
+| Suites de requests en el XML | 147 |
+| Aserciones ejecutadas | 1.197 |
+| Aserciones aprobadas | 1.160 |
+| Aserciones fallidas | 37 |
+| Fallos por superar la referencia de 800 ms | 32 |
+| Otros fallos funcionales/de seguridad | 5 |
+
+Los cinco fallos funcionales/de seguridad se distribuyen así:
+
+| Caso | Aserciones fallidas | Resultado observado | Seguimiento |
+|---|---|---|---|
+| TC-AUTH-44 | 2 | El refresh anterior al cambio de contraseña sigue aceptado: HTTP 200 en lugar de 401 y contrato de rechazo incumplido. | BUG-034 |
+| TC-PERF-12 | 2 | El refresh anterior al cambio de contraseña desde Perfil sigue aceptado: HTTP 200 en lugar de 401 y contrato de rechazo incumplido. | BUG-034 |
+| TC-AUTH-45 | 1 | Se puede cambiar la contraseña sin demostrar posesión del correo; alcance académico aceptado. | BUG-035 |
+
+El XML permite consultar las aserciones y sus mensajes originales asociados a los casos. El [HTML publicado](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/api/Newman/reportes/reporte.html) permite abrir el detalle visual por request siguiendo las instrucciones de descarga indicadas arriba.
+
+#### Espresso
+
+Ejecución instrumentada del **12/10/2026** en **Pixel 3a, Android 16 / API 36**. El HTML de Gradle informa **3 tests, 0 fallos, 0 omitidos y 100 % de éxito**, con duración total de **1 min 17,50 s**.
+
+| Caso | Flujo | Método | Resultado | Duración |
+|---|---|---|---|---|
+| TC-UI-01 | Registro e inicio de sesión | `tcUI01_registerAndLogin` | PASS | 25,535 s |
+| TC-UI-02 | CRUD administrativo de campañas | `tcUI02_adminCampaignCrud` | PASS | 28,997 s |
+| TC-UI-03 | Consulta de campaña e inscripción | `tcUI03_consultAndEnroll` | PASS | 22,972 s |
+
+El HTML fue generado el 13/10 a partir del [XML de la ejecución del 12/10](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/junit.xml); la fecha de generación no representa una nueva corrida.
+
 ### Resultados por módulo (planilla de casos)
 
-Conteo vigente de la planilla: 221 casos. Las pruebas de API se corrieron el 07/10, las unitarias y de integración el 09/10, y los tres flujos Espresso el 12/10. Cada caso conserva su fecha y resultado documentados.
+Conteo vigente de la planilla: 221 casos. La última ejecución documentada de API con Newman es del 07/10/2026; las corridas JVM y los tres flujos Espresso registrados en estos reportes son del 09/10 y del 12/10, respectivamente. Cada caso conserva su fecha y resultado documentados.
 
 | Módulo | Casos | PASS | FAIL | NOT RUN | BLOCKED | N/A |
 |---|---|---|---|---|---|---|
