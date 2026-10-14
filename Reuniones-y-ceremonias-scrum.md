@@ -40,6 +40,6 @@ A continuación se detallan todas las reuniones y ceremonias scrum llevadas a ca
 
 [2026-10-12. Daily 8.](https://github.com/AMMAIA-2026/SangreYa/wiki/2026-10-12)
 
-[Fecha a Confirmar. Review.](https://github.com/AMMAIA-2026/SangreYa/wiki/Review-(fecha-a-confirmar))
+[2026-10-13. Review.](https://github.com/AMMAIA-2026/SangreYa/wiki/Review-13-10-2026)
 
-[Fecha a Confirmar. Retrospective.](https://github.com/AMMAIA-2026/SangreYa/wiki/Retrospective-(fecha-a-confirmar))
+[2026-10-13. Retrospective.](https://github.com/AMMAIA-2026/SangreYa/wiki/Retrospective-%2813-10-2026%29)
