@@ -1,6 +1,8 @@
-GESTIÓN DEL PROYECTO:
+# SangreYa — Documentación del proyecto
 
-Para detalle de los registros de las ceremonias scrum y demás reuniones, revisar [el apartado correspondiente](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum).
+## Gestión del proyecto
+
+Las actas completas de las 21 reuniones y ceremonias Scrum están centralizadas por sprint y fecha en [Reuniones y ceremonias Scrum](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum): [Sprint 0](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum#sprint-0), [Sprint 1](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum#sprint-1) y [Sprint 2](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum#sprint-2).
 
 Documentación: [IEEE-830 del proyecto](https://docs.google.com/document/d/1lo2YI6ZWAAM3bIxZ0SA_7kyJtbQXkogg/edit) y [README](https://github.com/AMMAIA-2026/SangreYa#sangreya-android) , actualizados al sprint 2 (13/10/2026).
 
@@ -12,14 +14,14 @@ La Messy documentation correspondiente fue aportada en modo privado al docente.
 ***
 
 
-MOBILE:
+## Mobile
 
 El video correspondiente a la review del sprint 2 se encuentra disponible aquí [VIDEO PRESENTACIÓN](https://drive.google.com/file/d/1c3HokjB2sjgMhZpe_izRJyHWojE5q-rJ/view?usp=sharing).
 
 ***
 
 
-BACKEND:
+## Backend
 
 Este es el [modelo relacional](https://drive.google.com/file/d/1hVsYWQLiu816i-rKjw-8plO38vYXvXMo/view?usp=sharing) actualizado al 15-09-2026.
 
@@ -30,6 +32,8 @@ Además, se puede revisar el detalle de los endpoints de backend SangreYa [aquí
 
 ***
 
+
+## Calidad y seguridad
 
 - [Sección Ciberseguridad](https://github.com/AMMAIA-2026/SangreYa/wiki/Ciberseguridad)
 
