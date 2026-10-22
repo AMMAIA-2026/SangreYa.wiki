@@ -1,5 +1,7 @@
 # SangreYa — Documentación del proyecto
 
+Links a [Proyecto ABP](https://drive.google.com/file/d/1cnNnygC0k8iA888cY9hIaR3l7OYRnpYE/view?usp=sharing) y [Poster del Módulo aplicaciones móviles](https://www.canva.com/design/DAHYvHJHva0/ueqgoO8sOBiYbOFQiQs8oQ/edit)
+
 ## Gestión del proyecto
 
 Las actas completas de las 21 reuniones y ceremonias Scrum están centralizadas por sprint y fecha en [Reuniones y ceremonias Scrum](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum): [Sprint 0](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum#sprint-0), [Sprint 1](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum#sprint-1) y [Sprint 2](https://github.com/AMMAIA-2026/SangreYa/wiki/Reuniones-y-ceremonias-scrum#sprint-2).
