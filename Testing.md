@@ -474,8 +474,7 @@ La rama **local, pendiente de integración**
 login, dos de perfil y ocho del authenticator. La validación JVM local del 22/10/2026
 registró **46/46 aprobados en debug y 46/46 en release**, sin fallos ni omitidos, con
 Windows y JDK 17.
-El resumen y la trazabilidad están en `tests/jvm/REVISION-AUTH-2026-10-22.md` de esa rama;
-no se enlaza a un archivo remoto hasta que esté integrado/publicado.
+El resumen y la trazabilidad están en `tests/jvm/REVISION-AUTH-2026-10-22.md` de esa rama.
 
 | Caso / requisito | Ampliación | Tarea de referencia |
 |---|---|---|
