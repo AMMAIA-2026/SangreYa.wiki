@@ -455,8 +455,7 @@ Los códigos se verifican por endpoint y escenario; **400 y 401 no son equivalen
 | Fallo de transporte al renovar | `IOException`, no un rechazo HTTP del refresh | No borrar tokens por atribuir un fallo de red a credenciales inválidas |
 | Sin refresh disponible | El recurso conserva HTTP 401 | No enviar renovación vacía ni iniciar un ciclo de reintentos |
 
-MockWebServer demuestra el comportamiento del cliente ante esas respuestas; no
-demuestra que el backend implemente correctamente cada contrato. El servidor se
+MockWebServer demuestra el comportamiento del cliente ante esas respuestas. El servidor se
 verifica con Newman. Las propiedades visuales se verifican con Espresso o manualmente.
 
 ### 7.6. Conteos e incorporación de pruebas
