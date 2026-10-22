@@ -2,7 +2,7 @@
 
 Esta página reúne la estrategia, la ejecución y los resultados de las pruebas de **SangreYa – Aplicación Móvil** (Sprint 2).
 
-**Contenido:** [Documentos](#documentos) · [Estrategia de automatización](#1-estrategia-de-automatización) · [Cómo ejecutar las pruebas](#2-cómo-ejecutar-las-pruebas) · [Resultados y evidencias](#3-resultados-y-evidencias) · [Accesibilidad](#4-accesibilidad) · [Reporte de bugs](#5-reporte-de-bugs) · [Histórico de Sprint 1](#6-documentación-histórica--sprint-1)
+**Contenido:** [Documentos](#documentos) · [Estrategia de automatización](#1-estrategia-de-automatización) · [Cómo ejecutar las pruebas](#2-cómo-ejecutar-las-pruebas) · [Resultados y evidencias](#3-resultados-y-evidencias) · [Accesibilidad](#4-accesibilidad) · [Reporte de bugs](#5-reporte-de-bugs) · [Histórico de Sprint 1](#6-documentación-histórica--sprint-1) · [Reproducibilidad y criterios de verificación](#7-reproducibilidad-y-criterios-de-verificación)
 
 ---
 
@@ -16,6 +16,7 @@ Esta página reúne la estrategia, la ejecución y los resultados de las pruebas
 | Trazabilidad de Testing | [Planilla: HU/RF/CA → caso → test automatizado → última ejecución → bug](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit?gid=1419516657&range=R3:AA61) |
 | Evidencias automatizadas | [Carpeta `tests/` del repositorio](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests) |
 | Tablero Kanban | [SangreYa – Aplicación Móvil](https://github.com/orgs/AMMAIA-2026/projects/3) |
+| Milestone Sprint 2 | [Sprint 2 — SangreYa](https://github.com/AMMAIA-2026/SangreYa/milestone/2) |
 
 La planilla es la referencia del número y estado de los casos. La trazabilidad utiliza los identificadores del IEEE830: columna **R** (RF/HU/CA/RNF), **A** (caso), **X** (test automatizado), **H y N** (estado y última ejecución/revisión) y **AA** (bug/Issue). Cuando no existe un criterio específico, se conserva **Sin trazabilidad explícita** junto con el vínculo funcional o no funcional disponible. **RNF-03** identifica protección de contraseñas; **RNF-04**, autenticación y expiración JWT; **RNF-10**, accesibilidad.
 
@@ -34,7 +35,7 @@ Las [políticas, responsables y frecuencias](https://github.com/AMMAIA-2026/Sang
 | Integración | JUnit + MockWebServer | 5 | TC-NET-01 a 05 | 5/5 aprobadas el 09/10 |
 | Unitarias | JUnit + Mockito | 24 | TC-UNIT-01 a 15 | 24/24 aprobadas el 09/10 |
 
-La base de la pirámide son las pruebas de API: es donde viven las reglas de seguridad (autenticación, roles, permisos, límites de intentos) y donde una prueba automatizada da más valor por menos costo.
+La tabla registra las corridas históricas de Sprint 2, no el inventario actual de métodos. Las reglas del backend se comprueban mediante API; los validadores, ViewModels y el cliente HTTP se aíslan con JUnit/Mockito/MockWebServer. No se equipara la colección contra Deploy QA con una suite hermética. Los conteos actuales y la ampliación de cobertura se distinguen en la [sección 7](#7-reproducibilidad-y-criterios-de-verificación).
 
 El diseño de los casos registra entradas válidas/inválidas, valores límite y variantes de condiciones. Por ejemplo, TC-AUTH-35/46 y TC-UNIT-14 cubren el límite de contraseña; TC-CAMP-23/24 y TC-INS-01/02, el de edad; y TC-CAMP-05 y TC-CONTACT-06, las decisiones por actor/permisos. Los datos, pasos, esperados y referencias HU/CA sustentan el diseño; los reportes y capturas sustentan la ejecución.
 
@@ -308,3 +309,228 @@ Los siguientes documentos corresponden a Sprint 1 y se conservan únicamente com
 |---|---|
 | Plan de Pruebas de Sprint 1 | [Plan inicial — Sprint 1](https://docs.google.com/document/d/1SqHZRMvFp_QdhtwCAcLgEbuwzHjJbNr_K6naIi4p_ME/edit?tab=t.0) |
 | Planilla de TestCases de Sprint 1 | [Planilla anterior — Sprint 1](https://docs.google.com/spreadsheets/d/1If1C-w9rYqVhN3Flv_mYiHqNhupkBMgO/edit?usp=sharing&ouid=110994530837453167663&rtpof=true&sd=true) |
+
+---
+
+## 7. Reproducibilidad y criterios de verificación
+
+Segmento incorporado el **22/10/2026** para completar las instrucciones y distinguir
+inventario, inspección y ejecución. Las corridas de Sprint 2 y los estados de la
+planilla se conservan con sus fechas y referencias originales.
+
+### 7.1. Preparar y levantar el emulador
+
+1. Instalar Android Studio y seleccionar **JDK 17** para Gradle. Verificar `java -version`
+   y `gradlew --version`. Mantener SDK Platform 33 y Build Tools 33.0.1 para compilar.
+2. En **SDK Manager**, instalar Android Emulator, Platform Tools y Android SDK
+   Command-line Tools. Para reproducir el entorno documentado, instalar también la
+   imagen **Google APIs x86_64 de API 36**. API del emulador y `compileSdk` no son lo mismo.
+3. En **Device Manager → Create Device**, elegir Pixel 3a y la imagen API 36. Se puede
+   crear un AVD nuevo, por ejemplo `SangreYa_QA_API_36`; el de la corrida histórica se
+   llamaba `Pixel_3a_API_36_extension_level_17_x86_64`.
+4. Iniciar el AVD con ▶ y esperar a que termine de arrancar. En Windows, estas son
+   las alternativas por terminal, con `ANDROID_HOME` apuntando al SDK instalado:
+
+```powershell
+# En la raíz del repositorio. Ajustar JAVA_HOME a un JDK 17 instalado.
+$env:JAVA_HOME = '<ruta al JDK 17>'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator;$env:ANDROID_HOME\cmdline-tools\latest\bin;$env:Path"
+
+sdkmanager --licenses
+sdkmanager 'platforms;android-33' 'build-tools;33.0.1' 'platform-tools' 'emulator' 'system-images;android-36;google_apis;x86_64'
+avdmanager create avd --name SangreYa_QA_API_36 --package 'system-images;android-36;google_apis;x86_64' --device pixel_3a
+emulator -list-avds
+emulator -avd SangreYa_QA_API_36 -no-snapshot-load -no-boot-anim
+```
+
+El último comando mantiene ocupado ese terminal: usar otro para ejecutar las pruebas,
+con las mismas rutas configuradas. No recrear un AVD si ya existe. Si la imagen exacta
+histórica no está disponible, registrar la imagen instalada en la nueva evidencia;
+no atribuirle el entorno de la corrida anterior.
+
+```powershell
+adb devices
+adb wait-for-device
+adb shell getprop sys.boot_completed
+# Continuar cuando el dispositivo esté en estado device y sys.boot_completed sea 1.
+```
+
+Usar un solo dispositivo/emulador conectado para este procedimiento. Si se conectan
+varios, seleccionar explícitamente el destino y registrar su serial. Para evitar
+interferencias de animación, desactivar en el AVD las tres escalas de animación desde
+Opciones de desarrollador y restaurarlas al terminar si se usa para otras tareas.
+
+### 7.2. Credenciales y datos de Espresso
+
+La suite `CriticalFlowsTest` usa **Deploy QA real**, no MockWebServer. Solicitar al
+equipo una cuenta semilla de rol **Administrador**, con permiso para listar usuarios,
+crear/eliminar campañas y eliminar las cuentas sintéticas de la ejecución. Verificar
+que `ApiConfig.BASE_URL` apunte al entorno QA autorizado; no usar producción ni cuentas
+reales de donantes. El emulador necesita Internet y acceso HTTPS al backend.
+
+Configurar las variables solo en el entorno privado de la terminal que lanza Gradle:
+
+```powershell
+$env:SANGREYA_UI_ADMIN_EMAIL = '<email QA facilitado por el equipo>'
+$env:SANGREYA_UI_ADMIN_PASSWORD = '<contraseña QA facilitada por el equipo>'
+```
+
+`app/build.gradle` las convierte en los argumentos instrumentados `adminEmail` y
+`adminPassword`. No son campos de `local.properties`, no se versionan y no se deben
+imprimir en logs ni incluir en capturas. En Bash usar `export` para esas mismas
+variables. La cuenta no se crea automáticamente: si falta, la preparación falla.
+
+`TestFixtures` autentica a la cuenta administrativa, genera cuentas y campañas con
+identificadores únicos y limpia los recursos propios al finalizar. La suite realiza
+altas, modificaciones y bajas reales. Un fallo de preparación, throttling o limpieza
+debe registrarse y analizarse antes de abrir un bug de la app. No borrar datos ajenos
+para recuperar el entorno. Las otras pruebas de accesibilidad pueden requerir datos
+o sesión adicionales según su clase; no se confunden con estos tres flujos.
+
+### 7.3. Ejecutar Espresso y ubicar los resultados
+
+Desde la raíz del repositorio, con el AVD arrancado y las variables anteriores:
+
+```powershell
+# Solo los tres flujos críticos (reproduce la selección del reporte publicado).
+.\gradlew.bat :app:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.ammaia_ispc.sangreyamobile.tests.CriticalFlowsTest' --console=plain --no-daemon
+
+# Alternativa: toda la suite instrumentada, incluida accesibilidad.
+# Requiere preparar las precondiciones de todas esas clases.
+.\gradlew.bat :app:connectedDebugAndroidTest --console=plain --no-daemon
+```
+
+En Linux/macOS usar `./gradlew`. El primer comando ejecuta los tests: no es una
+regeneración del reporte archivado. Resultados nuevos:
+
+- HTML: `app/build/reports/androidTests/connected/debug/index.html`.
+- XML: `app/build/outputs/androidTest-results/connected/debug/`.
+- Si la versión de AGP agrega subcarpetas por dispositivo, conservar también esas
+  carpetas; no mezclar resultados de dispositivos o corridas diferentes.
+
+Conservar fecha, commit, variante, AVD/dispositivo, versión Android, selección de
+tests y resultado. Revisar y sanitizar los artefactos antes de publicarlos. Actualizar
+la planilla solo con el resultado que esa corrida demuestre. Después de la ejecución:
+
+```powershell
+Remove-Item Env:SANGREYA_UI_ADMIN_EMAIL, Env:SANGREYA_UI_ADMIN_PASSWORD
+```
+
+### 7.4. Regenerar y consultar los HTML archivados
+
+La regeneración del HTML desde el XML es un procedimiento válido y se mantiene para
+cumplir con la entrega del informe. Para el XML Espresso registrado del 12/10/2026:
+
+```powershell
+.\gradlew.bat --offline --init-script tests/ui/espresso/generate-report.init.gradle :app:reportRecordedEspresso --console=plain
+```
+
+Requiere JDK 17 y dependencias ya descargadas. Si faltan dependencias, omitir `--offline`
+para permitir su descarga. Este comando lee `tests/ui/espresso/junit.xml` y genera
+`tests/ui/espresso/html/`: no requiere emulador ni modifica la fecha de la ejecución
+registrada. La fecha de generación del HTML y la fecha de ejecución son datos distintos.
+Esto no invalida el HTML ni exige ejecutar de nuevo los tests para regenerarlo.
+
+GitHub muestra HTML versionado como código. Para navegar los informes, descargar el
+ZIP del repositorio, extraerlo y abrir los índices con sus carpetas CSS/JS completas:
+
+- JVM: `tests/jvm/reportes/indice.html`.
+- API: `tests/api/Newman/reportes/reporte.html`.
+- Espresso: `tests/ui/espresso/html/index.html`.
+
+La [sección 3](#3-resultados-y-evidencias) ofrece además resúmenes legibles online.
+
+### 7.5. Oráculos de errores y sesión
+
+Los códigos se verifican por endpoint y escenario; **400 y 401 no son equivalentes**.
+
+| Escenario | Código / resultado esperado | Efecto observable |
+|---|---|---|
+| Login rechazado por credenciales | HTTP 401 y cuerpo de error, sin access/refresh | Callback de error; no guardar sesión ni notificar éxito. El repositorio limpia la sesión local |
+| Perfil rechazado por datos inválidos | HTTP 400 y errores de validación | Termina carga, conserva formulario, no actualiza nombre de sesión como si fuera éxito |
+| Recurso protegido rechaza el access; refresh válido | Recurso 401 → refresh 200 → reintento con access nuevo | Actualiza tokens, conserva rotación y no expira la sesión; un segundo 401 termina sin bucle |
+| Endpoint de refresh rechaza la renovación | Probar por separado refresh HTTP 400 y HTTP 401 | Una orden de expiración, sin repetir el recurso protegido |
+| Recurso protegido devuelve error de validación | HTTP 400 del recurso, no del refresh | No dispara renovación ni expiración de sesión |
+| Fallo de transporte al renovar | `IOException`, no un rechazo HTTP del refresh | No borrar tokens por atribuir un fallo de red a credenciales inválidas |
+| Sin refresh disponible | El recurso conserva HTTP 401 | No enviar renovación vacía ni iniciar un ciclo de reintentos |
+
+MockWebServer demuestra el comportamiento del cliente ante esas respuestas; no
+demuestra que el backend implemente correctamente cada contrato. El servidor se
+verifica con Newman. Las propiedades visuales se verifican con Espresso o manualmente.
+
+### 7.6. Conteos e incorporación de pruebas
+
+| Referencia | Unitarios sin MockWebServer | Con MockWebServer | Total |
+|---|---:|---:|---:|
+| Corrida histórica JVM del 09/10, publicada en `tests/jvm/reportes/` | 24 | 5 | 29 por variante |
+| Código de `develop` revisado, commit `e3bc963` | 24 | 9 | 33 métodos |
+| Ampliación local, código validado en commit `14d350a` | 29 | 17 | 46 métodos |
+
+Los resultados históricos y el inventario del código se identifican por separado.
+La diferencia 29 → 33 corresponde a cuatro escenarios adicionales de `CampaignApiTest`.
+
+La rama **local, pendiente de integración**
+`fix/SYM-037-Login-session-tests-and-testing-docs` incorpora tres pruebas nuevas de
+login, dos de perfil y ocho del authenticator. La validación JVM local del 22/10/2026
+registró **46/46 aprobados en debug y 46/46 en release**, sin fallos ni omitidos, con
+Windows y JDK 17.
+El resumen y la trazabilidad están en `tests/jvm/REVISION-AUTH-2026-10-22.md` de esa rama;
+no se enlaza a un archivo remoto hasta que esté integrado/publicado.
+
+| Caso / requisito | Ampliación | Tarea de referencia |
+|---|---|---|
+| TC-UNIT-12; RF-02 / HU-02 / CA-05, CA-06 / RNF-04 | `LoginViewModelTest`: éxito, HTTP 401 y fallo de transporte, además de campos vacíos | TK-37: conectar login JWT |
+| TC-UNIT-05; RF-15 / HU-11 | `ProfileViewModelTest`: HTTP 400 y fallo de red/reintento, además del caso feliz | TK-58: conectar edición de perfil |
+| TC-AUTH-40; RF-03 / HU-03 / CA-09 / RNF-04 | `TokenAuthenticatorTest`: renovación, rotación, reintento acotado, token actualizado, falta de refresh y errores | TK-39: renovación de sesión |
+| TC-AUTH-41; RF-03 / HU-03 / CA-10 / RNF-04 | `TokenAuthenticatorTest`: refresh 400 y 401 ordenan expirar; fallo de red no expira | TK-40: sesión vencida |
+
+**Alcance de la evidencia:** cliente HTTP y authenticator reales contra MockWebServer,
+con almacenamiento de sesión modelado en memoria; ViewModels con callbacks y estados
+observables de carga, éxito, error y reintento.
+
+TC-AUTH-40 y TC-AUTH-41 conservan en la planilla el resultado histórico **PASS por
+inspección del 02/10**. Se identifican las dos capas de evidencia: inspección histórica
+y automatización del cliente HTTP. Los casos son
+**automatizables** y sus métodos de referencia se identifican en la tabla anterior.
+El conteo de evidencia estática se informa por separado del de ejecución dinámica.
+
+TC-AUTH-45 ya tiene trazabilidad RF-04 / HU-04 / RNF-06,
+`AUT-API-AUTH-45`, evidencia Newman del 07/10 y [BUG-035 / Issue #72](https://github.com/AMMAIA-2026/AplicacionMovil/issues/72).
+Permanece **FAIL de seguridad, severidad Alta**, con riesgo académico aceptado. No se
+reclasifica como PASS ni se cambia el mecanismo de recuperación en esta revisión.
+
+### 7.7. Criterios medibles para la próxima verificación
+
+Se operacionalizan los criterios del plan; no se aplican como una aprobación
+retroactiva del cierre ni se afirman cumplidos por agregar documentación.
+
+1. **100 % de casos del alcance seleccionado identificados** con ID, requisito o
+   salvedad de trazabilidad, escenario, capa y oráculo. Definir esa selección antes
+   de ejecutar y registrar el denominador utilizado.
+2. **100 % de casos con PASS/FAIL respaldados** por fecha, build/commit, resultado y
+   evidencia accesible. Registrar por separado inspección estática y prueba dinámica.
+3. **100 % de casos críticos seleccionados con ejecución o excepción explícita**
+   aceptada por el equipo; cada NOT RUN/BLOCKED debe indicar motivo, responsable y
+   próximo ciclo. Ninguno se contabiliza como PASS.
+4. **Cero defectos críticos/altos sin decisión documentada** de tratamiento. Una
+   aceptación de riesgo no elimina la severidad ni el FAIL; los resultados se
+   respaldan con la evidencia de su corrida correspondiente.
+5. **100 % de métodos seleccionados reportados por variante** con ejecutados,
+   aprobados, fallidos y omitidos. Informar JVM, UI, API y accesibilidad por separado;
+   no sumar el mismo método debug/release como dos métodos de cobertura.
+6. Informar ejecución dinámica como `casos ejecutados dinámicamente / casos
+   aplicables seleccionados × 100`, y aprobación dinámica como `PASS dinámicos /
+   casos ejecutados dinámicamente × 100`. Mostrar inspección, NOT RUN, BLOCKED y N/A
+   aparte, junto con el denominador. El 97,3 % histórico de la sección 3 refleja
+   estados PASS/FAIL registrados, **no** un porcentaje demostrado de ejecución dinámica.
+7. Para cada nueva prueba hermética, **tres ejecuciones consecutivas aprobadas**, sin
+   acceso a Deploy QA, esperas arbitrarias ni reintentos que oculten fallos. Registrar
+   cualquier intermitencia y analizarla antes de abrir un bug funcional. Este umbral
+   es un criterio de estabilidad para la próxima verificación, no una garantía absoluta.
+
+La **planilla** sigue siendo la fuente de verdad de estados y conteos de casos; el
+**reporte de cada corrida** es la evidencia de ejecución y el **Kanban/Milestone** es
+la fuente de gestión. La Wiki resume esas referencias con fecha, sin convertir Done
+en PASS ni un inventario de métodos en una corrida. UI hermética por PR y E2E nocturna
+contra QA quedan para el próximo sprint, según lo conversado.
