@@ -469,12 +469,11 @@ verifica con Newman. Las propiedades visuales se verifican con Espresso o manual
 Los resultados históricos y el inventario del código se identifican por separado.
 La diferencia 29 → 33 corresponde a cuatro escenarios adicionales de `CampaignApiTest`.
 
-La rama **local, pendiente de integración**
-`fix/SYM-037-Login-session-tests-and-testing-docs` incorpora tres pruebas nuevas de
+El último merge incorpora tres pruebas nuevas de
 login, dos de perfil y ocho del authenticator. La validación JVM local del 22/10/2026
 registró **46/46 aprobados en debug y 46/46 en release**, sin fallos ni omitidos, con
 Windows y JDK 17.
-El resumen y la trazabilidad están en `tests/jvm/REVISION-AUTH-2026-10-22.md` de esa rama.
+El resumen y la trazabilidad están en `tests/jvm/REVISION-AUTH-2026-10-22.md`.
 
 | Caso / requisito | Ampliación | Tarea de referencia |
 |---|---|---|
