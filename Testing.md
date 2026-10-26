@@ -499,9 +499,6 @@ reclasifica como PASS ni se cambia el mecanismo de recuperación en esta revisi�
 
 ### 7.7. Criterios medibles para la próxima verificación
 
-Se operacionalizan los criterios del plan; no se aplican como una aprobación
-retroactiva del cierre ni se afirman cumplidos por agregar documentación.
-
 1. **100 % de casos del alcance seleccionado identificados** con ID, requisito o
    salvedad de trazabilidad, escenario, capa y oráculo. Definir esa selección antes
    de ejecutar y registrar el denominador utilizado.
