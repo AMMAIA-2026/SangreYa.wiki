@@ -9,10 +9,9 @@ Relación **Requisito → Commit → PR → Test** de SangreYa Mobile, basada en
 - [IEEE830 vigente](https://docs.google.com/document/d/1lo2YI6ZWAAM3bIxZ0SA_7kyJtbQXkogg/edit): requisitos RF/RNF, historias HU y criterios CA.
 - Evidencias: [Newman (JUnit)](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/api/Newman/reportes/junit.xml) · [JVM y metadatos](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests/jvm/reportes) · [Espresso (JUnit)](https://github.com/AMMAIA-2026/SangreYa/blob/develop/tests/ui/espresso/junit.xml). Las evidencias manuales por caso están enlazadas en la columna K de la planilla.
 - **Commit** identifica un cambio verificable de implementación, test, evidencia o corrección, según la etiqueta de cada celda. 
-- **PR** corresponde al cambio enlazado, no a la fecha de ejecución. “Sin PR identificado” no implica que falte implementación.
-- **Test** conserva ID, escenario, automatización/capa, estado y fecha de la planilla. Las pruebas manuales o por inspección se identifican como tales; no se presentan como automatizadas.
-- Para API se enlaza el commit que publicó la evidencia Newman del 07/10 y su PR: **no es el commit del backend desplegado**, que no está registrado en la planilla. La colección está versionada en [`3f826f8`](https://github.com/AMMAIA-2026/SangreYa/commit/3f826f8541cd29d4f420415ab16d0582e8477716); su SHA-256 y runId se conservan en la fuente.
-- Los cambios mobile relacionados no prueban que una corrida histórica incluyera esa revisión. Tampoco una corrección o un PR mergeado convierten un FAIL en PASS. No se ejecutaron nuevos tests para elaborar esta página.
+- **PR** corresponde al cambio enlazado, no a la fecha de ejecución.
+- **Test** conserva ID, escenario, automatización/capa, estado y fecha de la planilla. Las pruebas manuales o por inspección se identifican como tales.
+- Para API se enlaza el commit que publicó la evidencia Newman del 07/10 y su PR. La colección está versionada en [`3f826f8`](https://github.com/AMMAIA-2026/SangreYa/commit/3f826f8541cd29d4f420415ab16d0582e8477716); su SHA-256 y runId se conservan en la fuente.
 
 **Contenido:** [Auth](#auth) · [Contacto](#contacto) · [Perfil Usuario](#perfil-usuario) · [Campañas](#campañas) · [Centros Salud](#centros-salud) · [Inscripciones](#inscripciones) · [Dashboard](#dashboard) · [Accesibilidad](#accesibilidad) · [Ampliación JVM del 22/10](#ampliación-jvm-del-22102026)
 
