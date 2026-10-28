@@ -300,7 +300,6 @@ Estos **13 métodos amplían casos existentes**, no agregan casos a los 221 de l
 
 | Requisito | Commit | PR | Test |
 |---|---|---|---|
-
 | RF-02 / HU-02 / CA-05 / RNF-04 | [`3cbdff9`](https://github.com/AMMAIA-2026/SangreYa/commit/3cbdff9e6cf34896a63407f91cda5c2f85c0e9b7) | [#204](https://github.com/AMMAIA-2026/SangreYa/pull/204) | **TC-UNIT-12** · `LoginViewModelTest#loginExitosoPersisteSesionYNotificaResultado` · PASS en la validación JVM del 22/10 |
 | RF-02 / HU-02 / CA-06 / RNF-04 | [`e346364`](https://github.com/AMMAIA-2026/SangreYa/commit/e3463647a2565e6386db5274d78e06c6f79643b6) | [#204](https://github.com/AMMAIA-2026/SangreYa/pull/204) | **TC-UNIT-12** · `LoginViewModelTest#login401LimpiaSesionYNotificaErrorHttp` · PASS en la validación JVM del 22/10 |
 | RF-02 / HU-02; variante de transporte de TC-AUTH-18 | [`eed25ba`](https://github.com/AMMAIA-2026/SangreYa/commit/eed25ba8a159f68fd6f8f7cfacc4c07a057617b5) | [#204](https://github.com/AMMAIA-2026/SangreYa/pull/204) | **TC-UNIT-12** · `LoginViewModelTest#loginSinRedNotificaFalloSinModificarSesion` · PASS en la validación JVM del 22/10 |
