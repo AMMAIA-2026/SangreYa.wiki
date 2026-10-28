@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-Relación **Requisito → Commit → PR → Test** de SangreYa Mobile, basada en la [matriz de trazabilidad de Testing](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit) y contrastada con el historial del repositorio hasta [`884383a`](https://github.com/AMMAIA-2026/SangreYa/commit/884383a65c8e1647e5ab4b6287f2e0121631e540) (PR [#204](https://github.com/AMMAIA-2026/SangreYa/pull/204)). Consulta: **28/10/2026**.
+Relación **Requisito → Commit → PR → Test** de SangreYa Mobile, basada en la [matriz de trazabilidad de Testing](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit) y contrastada con el historial del repositorio hasta [`884383a`](https://github.com/AMMAIA-2026/SangreYa/commit/884383a65c8e1647e5ab4b6287f2e0121631e540) (PR [#204](https://github.com/AMMAIA-2026/SangreYa/pull/204)). 
 
 ## Fuentes y lectura
 
