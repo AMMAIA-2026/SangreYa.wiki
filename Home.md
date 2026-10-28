@@ -4,7 +4,7 @@
 MÓDULO APLICACIONES MÓVILES: Links a [Proyecto ABP de Módulo aplicaciones móviles](https://drive.google.com/file/d/1cnNnygC0k8iA888cY9hIaR3l7OYRnpYE/view?usp=sharing) y [Poster del Módulo aplicaciones móviles](https://www.canva.com/design/DAHYvHJHva0/ueqgoO8sOBiYbOFQiQs8oQ/edit)
 
 
-PROYECTO INTEGRADOR II: Links a [Proyecto ABP de Proyecto Integrador II](https://drive.google.com/file/d/1X0YxzBsFENBmNAdYCY1gsbBKiBNkdFGr/view?usp=sharing) y [Poster del Proyecto Integrador II](https://drive.google.com/file/d/1KGoXpaS3JLN-w9qdm0GpM784riPk-IH8/view?usp=sharing) y en [formato png](https://drive.google.com/file/d/1s9XpwvJi_qDXNJcAgRsZeKSMlWn9Gigj/view?usp=sharing)
+PROYECTO INTEGRADOR II: Links a [Proyecto ABP de Proyecto Integrador II](https://drive.google.com/file/d/1X0YxzBsFENBmNAdYCY1gsbBKiBNkdFGr/view?usp=sharing), el [Poster del Proyecto Integrador II](https://drive.google.com/file/d/1KGoXpaS3JLN-w9qdm0GpM784riPk-IH8/view?usp=sharing) y en [formato png](https://drive.google.com/file/d/1s9XpwvJi_qDXNJcAgRsZeKSMlWn9Gigj/view?usp=sharing). Adicionalmente, se presenta para Proyecto II la [matriz de trazabilidad, leída desde los RF/RNF](https://github.com/AMMAIA-2026/SangreYa/wiki/Matriz-de-trazabilidad)
 
 
 ## Gestión del proyecto
