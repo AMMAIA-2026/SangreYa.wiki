@@ -14,6 +14,7 @@ Esta página reúne la estrategia, la ejecución y los resultados de las pruebas
 | Planilla de Test Cases | [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit?gid=1419516657#gid=1419516657) |
 | Requerimientos, HU, CA y Sprint Backlog | [IEEE830 vigente](https://docs.google.com/document/d/1lo2YI6ZWAAM3bIxZ0SA_7kyJtbQXkogg/edit) |
 | Trazabilidad de Testing | [Planilla: HU/RF/CA → caso → test automatizado → última ejecución → bug](https://docs.google.com/spreadsheets/d/1ETlAcJX5BrIeJKuUAGbDvT1rjc6S3TO7/edit?gid=1419516657&range=R3:AA61) |
+| Matriz de trazabilidad | [Requisito → Commit → PR → Test](https://github.com/AMMAIA-2026/SangreYa/wiki/Matriz-de-trazabilidad) |
 | Evidencias automatizadas | [Carpeta `tests/` del repositorio](https://github.com/AMMAIA-2026/SangreYa/tree/develop/tests) |
 | Tablero Kanban | [SangreYa – Aplicación Móvil](https://github.com/orgs/AMMAIA-2026/projects/3) |
 | Milestone Sprint 2 | [Sprint 2 — SangreYa](https://github.com/AMMAIA-2026/SangreYa/milestone/2) |
