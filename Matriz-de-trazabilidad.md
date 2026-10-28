@@ -63,17 +63,5 @@ La matriz parte de los **32 requisitos del IEEE830: 19 funcionales y 13 no funci
 
 | Requisito | Commit | PR | Test |
 |---|---|---|---|
-| RF-01 — Grupo sanguíneo retirado del alcance | No aplica | No aplica | **TC-AUTH-11** (N/A; sin fecha registrada) |
-| RF-01 — Grupo sanguíneo retirado del alcance | No aplica | No aplica | **TC-AUTH-13** (N/A; sin fecha registrada) |
+| RF-01 — Grupo sanguíneo retirado del alcance | No aplica | No aplica | **TC-AUTH-11** y *TC-AUTH-13** (N/A; sin fecha registrada) |
 
-## Control de integridad y pendientes de trazabilidad
-
-
-- **221 casos únicos** relacionados: PASS: 202, N/A: 2, FAIL: 11, NOT RUN: 4, BLOCKED: 2. Los 13 métodos de ampliación JVM se integran en sus requisitos y no se suman a ese total.
-- Se conserva “Sin trazabilidad explícita” cuando falta un CA específico. No se inventan requisitos, PR ni commits de backend.
-- El build de las verificaciones manuales se registra mayormente como SangreYa Mobile 1.0, `versionCode 1`; falta asociar un SHA exacto de la app a esas ejecuciones. Para Newman falta el SHA del backend realmente desplegado.
-- TC-AUTH-40 y TC-AUTH-41 mantienen su PASS histórico **por inspección** del 02/10; la evidencia dinámica adicional del cliente HTTP se distingue en la sección anterior.
-- TC-CAMP-72 conserva en X “request pendiente de vincular”; esa anotación no demuestra automatización ejecutada.
-- TC-AUTH-44 y TC-PERF-12 conservan FAIL (BUG-034); TC-AUTH-45 conserva FAIL (BUG-035), con riesgo académico aceptado. Una aceptación de riesgo no elimina el FAIL.
-- Los casos de accesibilidad corregidos sin retest conservan el resultado de la planilla. Los commits de corrección no representan una nueva ejecución.
-- Esta página complementa a [Testing](https://github.com/AMMAIA-2026/SangreYa/wiki/Testing); la planilla sigue siendo la referencia de estados y las evidencias de cada corrida siguen siendo la referencia de ejecución.
